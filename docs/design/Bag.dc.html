@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لاوین — سبد شما</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F2EA}
+a{color:#1C1410}a:hover{color: #7A4024}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #7A4024;outline-offset:3px}
+.lv-btn:hover{background:#8A4B2A !important;border-color:#8A4B2A !important;color:#F7F2EA !important}
+.lv-ghost:hover{background:#1C1410 !important;color:#F7F2EA !important}
+</style>
+</helmet>
+<div dir="rtl" lang="fa" style="font-family: Vazirmatn, Tahoma, sans-serif; color: #1C1410; background: #F7F2EA">
+<dc-import name="Header" active="" bag-count="{{ count }}" hint-size="100%,150px"></dc-import>
+
+<main id="main" style="max-width: 1280px; margin: 0 auto; padding: 64px clamp(20px, 5vw, 80px) 140px; display: flex; flex-direction: column; gap: 48px">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #DDD0BC; padding-bottom: 28px">
+    <h1 style="margin: 0; font-weight: 200; font-size: clamp(44px, 5vw, 68px); line-height: 1.3">سبد شما</h1>
+    <p style="margin: 0; font-size: 15px; color: #6C5B4C">{{ countText }}</p>
+  </div>
+
+  <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 80px 0; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+      <p style="margin: 0; font-weight: 300; font-size: 32px">سبد شما خالی است.</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.9; color: #54463B; max-width: 420px">چند چیزی که دوست دارید اضافه کنید و فهرست را در دایرکت برای ما بفرستید. هیچ پرداختی آنلاین انجام نمی‌شود.</p>
+      <a class="lv-btn" href="/Category.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; background: #1C1410; color: #F7F2EA; text-decoration: none; font-size: 15px; border: 1px solid #1C1410">دیدن عطرها</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 96px); align-items: flex-start">
+      <ul style="list-style: none; margin: 0; padding: 0; flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+        <sc-for list="{{ items }}" as="it" hint-placeholder-count="2">
+          <li style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-bottom: 1px solid #DDD0BC">
+            <div style="aspect-ratio: 4 / 5; background: #E8DDCB"></div>
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12px; color: #6C5B4C">{{ it.brand }}</span>
+                <span style="font-size: 21px; line-height: 1.5">{{ it.name }}</span>
+                <span style="font-size: 14px; color: #54463B">{{ it.variant }}</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+                <div role="group" aria-label="{{ it.qtyLabel }}" style="display: flex; align-items: center; border: 1px solid #CDBDA5">
+                  <button type="button" onClick="{{ it.inc }}" aria-label="افزایش تعداد" style="appearance: none; width: 44px; height: 44px; background: none; border: 0; font-size: 17px; cursor: pointer; color: #1C1410">+</button>
+                  <span style="min-width: 24px; text-align: center; font-size: 15px">{{ it.qtyFa }}</span>
+                  <button type="button" onClick="{{ it.dec }}" aria-label="کاهش تعداد" style="appearance: none; width: 44px; height: 44px; background: none; border: 0; font-size: 17px; cursor: pointer; color: #1C1410">−</button>
+                </div>
+                <button type="button" onClick="{{ it.remove }}" style="appearance: none; background: none; border: 0; min-height: 44px; padding: 0; font: inherit; font-family: Vazirmatn, Tahoma, sans-serif; font-size: 14px; color: #54463B; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">حذف</button>
+              </div>
+            </div>
+          </li>
+        </sc-for>
+      </ul>
+
+      <aside aria-labelledby="send-h" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px; background: #EFE7DA; padding: 36px; box-sizing: border-box">
+        <h2 id="send-h" style="margin: 0; font-weight: 300; font-size: 30px">سبد را در دایرکت بفرستید</h2>
+        <ol style="margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.9; color: #54463B">
+          <li>با دکمهٔ زیر، متن سفارش کپی می‌شود.</li>
+          <li>دایرکت اینستاگرام لاوین باز می‌شود.</li>
+          <li>متن را جای‌گذاری کنید و بفرستید؛ ما قیمت و موجودی را اعلام می‌کنیم.</li>
+        </ol>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="bag-name" style="font-size: 14px">نام شما <span style="color: #6C5B4C">(اختیاری)</span></label>
+          <input id="bag-name" type="text" autocomplete="name" value="{{ name }}" onInput="{{ setName }}" style="min-height: 48px; padding: 0 16px; border: 1px solid #CDBDA5; background: #EFE7DA; font: inherit; font-family: Vazirmatn, Tahoma, sans-serif; font-size: 15px; color: #1C1410">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="bag-city" style="font-size: 14px">شهر <span style="color: #6C5B4C">(برای ارسال)</span></label>
+          <input id="bag-city" type="text" autocomplete="address-level2" value="{{ city }}" onInput="{{ setCity }}" style="min-height: 48px; padding: 0 16px; border: 1px solid #CDBDA5; background: #EFE7DA; font: inherit; font-family: Vazirmatn, Tahoma, sans-serif; font-size: 15px; color: #1C1410">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 14px">متن پیام</span>
+          <pre dir="rtl" style="margin: 0; padding: 16px; background: #F7F2EA; border: 1px solid #DDD0BC; font-family: Vazirmatn, Tahoma, sans-serif; font-size: 13px; line-height: 1.9; color: #54463B; white-space: pre-wrap; user-select: all">{{ message }}</pre>
+        </div>
+        <a class="lv-btn" href="https://ig.me/m/lavin_gallery__" target="_blank" rel="noopener" onClick="{{ copyMsg }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; background: #1C1410; color: #F7F2EA; text-decoration: none; font-size: 16px; font-weight: 500; border: 1px solid #1C1410">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8"></circle></svg>
+          کپی پیام و ارسال در دایرکت
+        </a>
+        <p aria-live="polite" style="margin: 0; min-height: 24px; font-size: 14px; color: #7A4024">{{ copyStatus }}</p>
+        <a class="lv-ghost" href="tel:[PHONE]" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border: 1px solid #1C1410; color: #1C1410; text-decoration: none; font-size: 15px">یا با فروشگاه تماس بگیرید</a>
+      </aside>
+    </div>
+  </sc-if>
+</main>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      name: '', city: '', copy: '',
+      items: [
+        { id: 1, brand: '[برند]', name: '[نام عطر]', variant: 'ادو پرفیوم · ۱۰۰ میل', qty: 1 },
+        { id: 2, brand: '[برند]', name: '[نام رژ لب]', variant: 'رنگ ۰۳ · شنی', qty: 1 }
+      ]
+    };
+  }
+  renderVals() {
+    const { items, name, city, copy } = this.state;
+    const fa = (v) => String(v).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const setQty = (id, d) => this.setState({ copy: '', items: items.map((x) => x.id === id ? { ...x, qty: Math.max(1, Math.min(9, x.qty + d)) } : x) });
+    const count = items.reduce((n, x) => n + x.qty, 0);
+    const lines = items.map((x, i) => fa(i + 1) + '. ' + x.brand + ' ' + x.name + ' — ' + x.variant + ' × ' + fa(x.qty));
+    const message = ['سلام لاوین، از سایت سفارش می‌دهم:', ...lines, '', 'نام: ' + (name || '—'), 'شهر: ' + (city || '—'), '', 'لطفاً قیمت و موجودی را تأیید کنید.'].join('\n');
+    return {
+      items: items.map((x) => ({ ...x, qtyFa: fa(x.qty), qtyLabel: 'تعداد ' + x.name, inc: () => setQty(x.id, 1), dec: () => setQty(x.id, -1), remove: () => this.setState({ copy: '', items: items.filter((y) => y.id !== x.id) }) })),
+      count,
+      countText: count === 0 ? 'بدون کالا' : fa(count) + ' کالا',
+      empty: items.length === 0,
+      hasItems: items.length > 0,
+      name, city,
+      setName: (e) => this.setState({ name: e.target.value, copy: '' }),
+      setCity: (e) => this.setState({ city: e.target.value, copy: '' }),
+      message,
+      copyStatus: copy === 'ok' ? 'متن کپی شد — در دایرکت جای‌گذاری کنید و بفرستید.' : copy === 'fail' ? 'کپی خودکار انجام نشد؛ متن بالا را نگه دارید و کپی کنید.' : '',
+      copyMsg: () => {
+        try {
+          navigator.clipboard.writeText(message).then(() => this.setState({ copy: 'ok' }), () => this.setState({ copy: 'fail' }));
+        } catch (e) { this.setState({ copy: 'fail' }); }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

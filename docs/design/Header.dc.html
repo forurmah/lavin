@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لاوین — سربرگ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.lv-nav::-webkit-scrollbar{display:none}
+.lv-hl:hover{color:#7A4024 !important}
+.lv-lx:hover{color:#7A4024 !important;border-bottom-color:#B89B6A !important}
+.lv-util:hover{color:#E8DDCB !important}
+.lv-skip{position:absolute;inset-inline-start:-9999px}
+.lv-skip:focus{inset-inline-start:16px;top:8px;z-index:10;background:#F7F2EA;padding:8px 14px}
+.lv-mx a:focus-visible{outline:1px solid #CDB58E !important;outline-offset:4px}
+.lv-mx-l:hover{color:#CDB58E !important}
+.lv-mx-n:hover{color:#CDB58E !important}
+.lv-mx-n:hover .lv-mx-dot{opacity:0.55}
+</style>
+</helmet>
+<sc-if value="{{ luxe }}" hint-placeholder-val="{{ false }}">
+<header dir="rtl" lang="fa" style="font-family: Vazirmatn, Tahoma, sans-serif; color: #1C1410; background: {{ bg }}">
+  <a class="lv-skip" href="#main">رفتن به محتوا</a>
+  <div style="background: #1C1410; color: #E8DDCB">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); min-height: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; font-size: 12px; font-weight: 300; letter-spacing: 0.02em">
+      <p style="margin: 0">عطر و آرایشی اورجینال — گالری لاوین، رشت</p>
+      <a class="lv-util" href="https://ig.me/m/lavin_gallery__" style="display: inline-flex; align-items: center; min-height: 40px; color: #D9C3A0; text-decoration: none">مشاورهٔ رایگان عطر در دایرکت ←</a>
+    </div>
+  </div>
+  <div style="max-width: 1360px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 56px) 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px">
+    <a class="lv-hl" href="/Quiz.dc.html" style="justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; color: #1C1410; text-decoration: none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+      <span>عطر مناسب خود را بیابید</span>
+    </a>
+    <a href="/Main.dc.html" aria-label="لاوین گالری — صفحهٔ اصلی" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #1C1410">
+      <span style="font-size: clamp(30px, 3.4vw, 42px); font-weight: 200; line-height: 1; letter-spacing: 0.04em">لاوین</span>
+      <span style="display: flex; align-items: center; gap: 12px">
+        <span aria-hidden="true" style="width: 28px; height: 1px; background: #B89B6A"></span>
+        <span dir="ltr" style="font-size: 10px; font-weight: 400; letter-spacing: 0.5em; color: #6C5B4C; padding-left: 0.5em">LAVIN GALLERY</span>
+        <span aria-hidden="true" style="width: 28px; height: 1px; background: #B89B6A"></span>
+      </span>
+    </a>
+    <div style="justify-self: end; display: flex; align-items: center; gap: 8px">
+      <a class="lv-hl" href="https://ig.me/m/lavin_gallery__" aria-label="پیام در دایرکت اینستاگرام" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #1C1410">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"></path></svg>
+      </a>
+      <a class="lv-hl" href="/Bag.dc.html" aria-label="{{ bagLabel }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; font-size: 13px; color: #1C1410; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+        <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border: 1px solid #B89B6A; border-radius: 11px; font-size: 11px; font-weight: 500">{{ countLabel }}</span>
+      </a>
+    </div>
+  </div>
+  <nav aria-label="منوی اصلی" style="border-top: 1px solid #DDD0BC; border-bottom: 1px solid #DDD0BC">
+    <ul class="lv-nav" style="list-style: none; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); max-width: 1360px; box-sizing: border-box; display: flex; justify-content: safe center; gap: 0 clamp(20px, 3vw, 44px); overflow-x: auto; scrollbar-width: none">
+      <sc-for list="{{ nav }}" as="item" hint-placeholder-count="7">
+        <li style="flex-shrink: 0"><a class="lv-lx" href="{{ item.href }}" title="{{ item.title }}" aria-current="{{ item.current }}" style="{{ item.luxeStyle }}">{{ item.label }}</a></li>
+      </sc-for>
+    </ul>
+  </nav>
+</header>
+</sc-if>
+<sc-if value="{{ maison }}" hint-placeholder-val="{{ false }}">
+<header class="lv-mx" dir="rtl" lang="fa" style="font-family: Vazirmatn, Tahoma, sans-serif; color: #F3EADB; background: #17110D">
+  <a class="lv-skip" href="#main" style="color: #1C1410">رفتن به محتوا</a>
+  <div style="border-bottom: 1px solid rgba(205,181,142,0.22)">
+    <p style="margin: 0 auto; max-width: 1360px; padding: 0 clamp(20px, 4vw, 56px); min-height: 38px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; font-size: 11px; font-weight: 300; letter-spacing: 0.08em; color: #CDB58E"><span>مشاورهٔ رایگان عطر</span><span aria-hidden="true" style="width: 3px; height: 3px; background: #CDB58E; transform: rotate(45deg)"></span><span>تست روی پوست در فروشگاه</span><span aria-hidden="true" style="width: 3px; height: 3px; background: #CDB58E; transform: rotate(45deg)"></span><span>عطر و آرایشی اورجینال</span></p>
+  </div>
+  <div style="max-width: 1360px; margin: 0 auto; padding: 30px clamp(20px, 4vw, 56px) 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px">
+    <a class="lv-mx-l" href="/Quiz.dc.html" style="justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; font-weight: 300; letter-spacing: 0.03em; color: #E8DDCB; text-decoration: none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+      <span>عطریاب</span>
+    </a>
+    <a href="/Main.dc.html" aria-label="لاوین گالری — صفحهٔ اصلی" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; color: #F3EADB">
+      <span style="font-size: clamp(32px, 3.6vw, 46px); font-weight: 200; line-height: 1; letter-spacing: 0.05em">لاوین</span>
+      <span style="display: flex; align-items: center; gap: 14px">
+        <span aria-hidden="true" style="width: 36px; height: 1px; background: linear-gradient(to left, #CDB58E, rgba(205,181,142,0))"></span>
+        <span dir="ltr" style="font-size: 10px; font-weight: 400; letter-spacing: 0.55em; padding-left: 0.55em; color: #CDB58E">LAVIN GALLERY</span>
+        <span aria-hidden="true" style="width: 36px; height: 1px; background: linear-gradient(to right, #CDB58E, rgba(205,181,142,0))"></span>
+      </span>
+    </a>
+    <div style="justify-self: end; display: flex; align-items: center; gap: 6px">
+      <a class="lv-mx-l" href="https://ig.me/m/lavin_gallery__" aria-label="پیام در دایرکت اینستاگرام" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #E8DDCB">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"></path></svg>
+      </a>
+      <a class="lv-mx-l" href="/Bag.dc.html" aria-label="{{ bagLabel }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; font-size: 13px; color: #E8DDCB; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+        <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; background: #CDB58E; color: #17110D; border-radius: 11px; font-size: 11px; font-weight: 600">{{ countLabel }}</span>
+      </a>
+    </div>
+  </div>
+  <nav aria-label="منوی اصلی" style="border-top: 1px solid rgba(205,181,142,0.22)">
+    <ul class="lv-nav" style="list-style: none; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); max-width: 1360px; box-sizing: border-box; display: flex; justify-content: safe center; gap: 0 clamp(22px, 3.2vw, 48px); overflow-x: auto; scrollbar-width: none">
+      <sc-for list="{{ nav }}" as="item" hint-placeholder-count="7">
+        <li style="flex-shrink: 0"><a class="lv-mx-n" href="{{ item.href }}" title="{{ item.title }}" aria-current="{{ item.current }}" style="{{ item.maisonStyle }}"><span>{{ item.label }}</span><span class="lv-mx-dot" aria-hidden="true" style="{{ item.dotStyle }}"></span></a></li>
+      </sc-for>
+    </ul>
+  </nav>
+</header>
+</sc-if>
+<sc-if value="{{ classic }}" hint-placeholder-val="{{ true }}">
+<header dir="rtl" lang="fa" style="font-family: Vazirmatn, Tahoma, sans-serif; color: #1C1410; background: {{ bg }}">
+  <a class="lv-skip" href="#main">رفتن به محتوا</a>
+  <div style="max-width: 1360px; margin: 0 auto; padding: 18px clamp(20px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px">
+    <nav aria-label="منوی اصلی" style="min-width: 0">
+      <ul class="lv-nav" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 22px; overflow-x: auto; scrollbar-width: none">
+        <sc-for list="{{ nav }}" as="item" hint-placeholder-count="6">
+          <li style="flex-shrink: 0"><a class="lv-hl" href="{{ item.href }}" aria-current="{{ item.current }}" style="{{ item.style }}">{{ item.label }}</a></li>
+        </sc-for>
+      </ul>
+    </nav>
+    <a href="/Main.dc.html" aria-label="لاوین گالری — خانه" style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: #1C1410">
+      <span style="font-size: 22px; font-weight: 300; line-height: 1; letter-spacing: 0.02em">لاوین</span>
+      <span dir="ltr" style="font-size: 9px; font-weight: 500; letter-spacing: 0.42em; color: #6C5B4C">LAVIN GALLERY</span>
+    </a>
+    <div style="justify-self: end; display: flex; align-items: center; gap: 22px">
+      <a class="lv-hl" href="https://ig.me/m/lavin_gallery__" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: #1C1410; text-decoration: none">دایرکت</a>
+      <a class="lv-hl" href="/Bag.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: #1C1410; text-decoration: none">سبد ({{ countLabel }})</a>
+    </div>
+  </div>
+</header>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"text","default":"home"},"bagCount":{"editor":"int","default":0,"min":0},"tone":{"editor":"enum","options":["cream","clear"],"default":"cream"},"variant":{"editor":"enum","options":["classic","luxe","maison"],"default":"classic"},"$preview":{"width":1440,"height":84}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const n = this.props.bagCount ?? 0;
+    const variant = this.props.variant ?? 'classic';
+    const luxe = variant === 'luxe';
+    const maison = variant === 'maison';
+    const fa = (v) => String(v).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const items = [
+      ['perfumes', 'عطرها', '/Category.dc.html', 'خرید عطر و ادکلن اورجینال'],
+      ['finder', 'عطریاب', '/Quiz.dc.html', 'پیدا کردن عطر مناسب شما'],
+      ['notes', 'نت‌ها', '/Notes.dc.html', 'راهنمای نت‌های عطر'],
+      ['brands', 'برندها', '/Brands.dc.html', 'برندهای عطر و آرایشی'],
+      ['ordering', 'شیوهٔ سفارش', '/HowOrdering.dc.html', 'راهنمای سفارش از لاوین'],
+      ['about', 'فروشگاه', '/About.dc.html', 'دربارهٔ گالری لاوین در رشت'],
+      ['contact', 'تماس', '/Contact.dc.html', 'تماس با لاوین گالری']
+    ];
+    const link = (on) => 'display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; white-space: nowrap; text-decoration: none; color: ' + (on ? '#7A4024' : '#1C1410') + '; border-bottom: 1px solid ' + (on ? '#7A4024' : 'transparent');
+    const luxeLink = (on) => 'display: inline-flex; align-items: center; min-height: 52px; font-size: 14px; font-weight: ' + (on ? '500' : '300') + '; letter-spacing: 0.03em; white-space: nowrap; text-decoration: none; box-sizing: border-box; color: ' + (on ? '#7A4024' : '#1C1410') + '; border-bottom: 1px solid ' + (on ? '#7A4024' : 'transparent') + '; margin-bottom: -1px';
+    const maisonLink = (on) => 'position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 58px; font-size: 13px; font-weight: ' + (on ? '400' : '300') + '; letter-spacing: 0.04em; white-space: nowrap; text-decoration: none; color: ' + (on ? '#CDB58E' : '#E8DDCB');
+    const dot = (on) => 'width: 4px; height: 4px; background: #CDB58E; transform: rotate(45deg); opacity: ' + (on ? '1' : '0');
+    return {
+      luxe,
+      maison,
+      classic: !luxe && !maison,
+      bg: (this.props.tone ?? 'cream') === 'clear' ? 'transparent' : '#F7F2EA',
+      countLabel: fa(n),
+      bagLabel: 'سبد خرید، ' + fa(n) + ' کالا',
+      nav: items.map(([id, label, href, title]) => ({ label, href, title, current: id === active ? 'page' : undefined, style: link(id === active), luxeStyle: luxeLink(id === active), maisonStyle: maisonLink(id === active), dotStyle: dot(id === active) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

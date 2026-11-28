@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لاوین — توکن‌ها و تایپوگرافی</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" lang="fa" style="width: 1440px; height: 2200px; box-sizing: border-box; padding: 96px; background: radial-gradient(ellipse 80% 60% at 50% 0%, #FFFDF8 0%, #F7F2EA 60%); color: #1C1410; font-family: Vazirmatn, Tahoma, sans-serif; display: flex; flex-direction: column; gap: 80px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #1C1410; padding-bottom: 32px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 14px; color: #7A4024">سیستم طراحی · نسخهٔ ۳ — «کنیاک و شامپاین»</span>
+      <h1 style="margin: 0; font-weight: 600; font-size: 72px; line-height: 1.2">از صبح تازه <span style="font-weight: 200">تا شب عمیق</span></h1>
+    </div>
+    <p style="margin: 0; max-width: 460px; font-size: 15px; line-height: 2; color: #54463B">زمینهٔ شامپاینی با تابشی بسیار ملایم؛ رنگ‌ها کم‌اشباع و آرام، از شامپاین و شتری تا کنیاک و اسپرسو. هر حال‌وهوا فصل خودش را دارد. برنجی کهنه فقط برای جزئیات ظریف. شیشه وسط، کلمهٔ «لاوین» بزرگ و کم‌رنگ پشتش. تمام متن‌ها با وزیرمتن؛ تضاد وزن ۲۰۰ و ۶۰۰ جای فونت سریف را می‌گیرد.</p>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 24px">
+    <h2 style="margin: 0; font-size: 14px; font-weight: 500">طیف حال‌وهوا — پس‌زمینهٔ فصل‌ها</h2>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0">
+      <sc-for list="{{ moods }}" as="m" hint-placeholder-count="5">
+        <div style="height: 200px; background: {{ m.bg }}; color: {{ m.fg }}; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+          <span style="font-weight: 200; font-size: 44px; line-height: 1">{{ m.num }}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 600">{{ m.title }}</span><span dir="ltr" style="font-size: 12px; text-align: right">{{ m.bg }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 24px">
+    <h2 style="margin: 0; font-size: 14px; font-weight: 500">توکن‌ها · کنتراست اندازه‌گیری‌شده</h2>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px">
+      <sc-for list="{{ colors }}" as="c" hint-placeholder-count="10">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="height: 84px; background: {{ c.hex }}; border: 1px solid #DDD0BC"></div>
+          <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 500">{{ c.token }}</span><span dir="ltr" style="color: #54463B">{{ c.hex }}</span></div>
+          <span style="font-size: 13px; line-height: 1.7; color: #54463B">{{ c.use }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px">
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 500">تایپوگرافی — فقط وزیرمتن</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #DDD0BC; padding-top: 18px"><span style="font-size: 13px; color: #6C5B4C">کلمهٔ پس‌زمینه · وزن ۲۰۰ · ۱۵۰–۴۰۰ · شتری ۳۸٪</span><span style="font-weight: 200; font-size: 120px; line-height: 1; color: #CDB896; opacity: 0.5">لاوین</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #DDD0BC; padding-top: 18px"><span style="font-size: 13px; color: #6C5B4C">تیتر · ۶۰۰ + ۲۰۰ در یک جمله · ۳۸–۶۸ / ۱٫۳</span><span style="font-weight: 600; font-size: 52px; line-height: 1.3">عطر اورجینال، <span style="font-weight: 200">برای هر حال‌وهوا.</span></span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #DDD0BC; padding-top: 18px"><span style="font-size: 13px; color: #6C5B4C">متن · ۴۰۰ · ۱۵–۱۷ / ۲٫۰</span><span style="font-size: 17px; line-height: 2; color: #54463B">صبحی که پنجره باز است و هوا هنوز خنک. سبک، روشن و بی‌دغدغه.</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 500">قواعد</h2>
+      <ul style="margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 2; color: #54463B">
+        <li>هر صفحه با یک تابش شعاعی گرم شروع می‌شود؛ گرادیان فقط برای «نور» است، نه دکمه و کارت.</li>
+        <li>شیشهٔ عطر همیشه وسط و قهرمان است؛ مواد اولیه (برگاموت، زعفران…) کوچک و شناور کنارش.</li>
+        <li>دکمهٔ اصلی اسپرسو با گوشهٔ صاف، هاور کنیاک؛ روی زمینهٔ تیره، دکمهٔ شامپاینی. بدون رنگ‌های اشباع و براق.</li>
+        <li>پیوندهای ثانویه: متن با یک خط زیرین، نه دکمه.</li>
+        <li>خط عمودی نازک بین بخش‌ها، مثل مکث در روایت.</li>
+        <li>حرکت فقط شناور شدن آرام شیشه، و برای کسانی که «کاهش حرکت» دارند خاموش است.</li>
+        <li>ارسال سفارش: کپی متن + باز کردن دایرکت اینستاگرام.</li>
+      </ul>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <button type="button" style="min-height: 52px; padding: 0 30px; background: #1C1410; color: #F7F2EA; border: 1px solid #1C1410; font: inherit; font-size: 15px; font-weight: 500">دکمهٔ اصلی</button>
+        <button type="button" style="min-height: 52px; padding: 0 30px; background: #8A4B2A; color: #F7F2EA; border: 1px solid #8A4B2A; font: inherit; font-size: 15px; font-weight: 500">هاور</button>
+        <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; color: #1C1410; font-size: 14px; text-decoration: none; border-bottom: 1px solid #1C1410">پیوند ثانویه ←</a>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fa = (v) => String(v).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const moods = [['تازه و پاک', '#FFF8EE', '#1C1410'], ['گلی و لطیف', '#FBE3C8', '#1C1410'], ['شیرین و دلنشین', '#E3D1B3', '#1C1410'], ['گرم و ادویه‌ای', '#8A4B2A', '#F7F2EA'], ['عمیق و چوبی', '#2A1D17', '#F7F2EA']];
+    return {
+      moods: moods.map(([title, bg, fg], i) => ({ title, bg, fg, num: fa('0' + (i + 1)) })),
+      colors: [
+        { token: 'شامپاین', hex: '#F7F2EA', use: 'زمینهٔ صفحه' },
+        { token: 'سطح', hex: '#EFE7DA', use: 'پنل‌ها و نوارها' },
+        { token: 'تصویر', hex: '#E8DDCB', use: 'جای عکس و ویدیو' },
+        { token: 'خط', hex: '#DDD0BC', use: 'خطوط نازک' },
+        { token: 'اسپرسو', hex: '#1C1410', use: 'متن و دکمهٔ اصلی · ۱۶٫۳:۱' },
+        { token: 'متن ۲', hex: '#54463B', use: 'متن بدنه · ۸٫۱:۱' },
+        { token: 'متن ۳', hex: '#6C5B4C', use: 'برچسب و توضیح' },
+        { token: 'کنیاک', hex: '#7A4024', use: 'تأکید متنی · ۷٫۳:۱' },
+        { token: 'کنیاک روشن', hex: '#8A4B2A', use: 'هاور دکمه، فصل چهارم · متن شامپاینی ۶:۱' },
+        { token: 'برنجی کهنه', hex: '#C9AE80', use: 'نام لاوین در پانویس، جزئیات روی زمینهٔ تیره' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

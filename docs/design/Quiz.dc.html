@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لاوین — عطریاب</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F2EA}
+a{color:#1C1410}a:hover{color: #7A4024}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #7A4024;outline-offset:3px}
+.lv-opt:hover{border-color:#1C1410 !important}
+.lv-btn:hover{background:#8A4B2A !important;border-color:#8A4B2A !important;color:#F7F2EA !important}
+</style>
+</helmet>
+<div dir="rtl" lang="fa" style="font-family: Vazirmatn, Tahoma, sans-serif; color: #1C1410; background: #F7F2EA">
+<dc-import name="Header" active="finder" bag-count="{{ 2 }}" variant="maison" hint-size="100%,220px"></dc-import>
+
+<main id="main" style="max-width: 1280px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 80px) 140px; display: flex; flex-direction: column; gap: 48px">
+
+  <sc-if value="{{ inQuiz }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+          <p style="margin: 0; font-size: 14px; color: #7A4024">عطریاب · مشاورهٔ رایگان</p>
+          <p aria-live="polite" style="margin: 0; font-size: 14px; color: #6C5B4C">سؤال {{ stepNum }} از {{ stepTotal }}</p>
+        </div>
+        <div aria-hidden="true" style="height: 1px; background: #DDD0BC; position: relative"><div style="position: absolute; top: -1px; inset-inline-start: 0; width: {{ progress }}; background: #1C1410; height: 3px"></div></div>
+      </div>
+
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 36px">
+        <legend style="padding: 0; margin-bottom: 36px; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-weight: 200; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.35; text-wrap: balance">{{ q.title }}</span>
+          <span style="font-size: 16px; color: #54463B">{{ q.hint }}</span>
+        </legend>
+
+        <sc-if value="{{ q.isMood }}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px">
+            <sc-for list="{{ options }}" as="o" hint-placeholder-count="5">
+              <button type="button" class="lv-opt" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.cardStyle }}">
+                <span style="display: flex; align-items: flex-end; aspect-ratio: 3 / 4; background: #E8DDCB; overflow: hidden; padding: 12px; box-sizing: border-box; font-size: 11px; color: #6C5B4C; text-align: start">[ویدیوی Higgsfield · {{ o.label }}]</span>
+                <span style="display: flex; flex-direction: column; gap: 4px; padding: 16px 14px 18px; text-align: start">
+                  <span style="font-weight: 400; font-size: 20px">{{ o.label }}</span>
+                  <span style="font-size: 13px; color: #54463B">{{ o.sub }}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ q.isChoice }}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+            <sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+              <button type="button" class="lv-opt" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.rowStyle }}">
+                <span style="font-weight: 400; font-size: 22px">{{ o.label }}</span>
+                <span style="font-size: 13px; color: {{ o.subColor }}">{{ o.sub }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ q.isText }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+            <label for="wear-now" style="font-size: 14px">عطرهایی که می‌زنید یا دوست دارید <span style="color: #6C5B4C">(اختیاری)</span></label>
+            <input id="wear-now" type="text" value="{{ wearNow }}" onInput="{{ setWear }}" placeholder="مثلاً عطری گل‌رزی که چند سال پیش داشتم" style="min-height: 56px; padding: 0 18px; border: 1px solid #CDBDA5; background: #EFE7DA; font: inherit; font-family: Vazirmatn, Tahoma, sans-serif; font-size: 16px; color: #1C1410">
+          </div>
+        </sc-if>
+      </fieldset>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid #DDD0BC; padding-top: 28px">
+        <button type="button" onClick="{{ back }}" disabled="{{ atStart }}" style="appearance: none; background: none; border: 0; min-height: 44px; padding: 0; font: inherit; font-family: Vazirmatn, Tahoma, sans-serif; font-size: 15px; color: {{ backColor }}; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">→ قبلی</button>
+        <button type="button" class="lv-btn" onClick="{{ next }}" disabled="{{ cantNext }}" style="{{ nextStyle }}">{{ nextLabel }}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 64px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px clamp(40px, 6vw, 96px); align-items: end">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <p style="margin: 0; font-size: 14px; color: #7A4024">مسیر بویایی شما</p>
+          <h1 style="margin: 0; font-weight: 200; font-size: clamp(48px, 6vw, 84px); line-height: 1.25">{{ result.label }}</h1>
+          <p style="margin: 0; font-size: 17px; line-height: 2; color: #54463B; max-width: 480px">{{ result.desc }}</p>
+          <p style="margin: 0; font-size: 14px; color: #6C5B4C">نت‌هایی که دنبالشان بگردید: {{ result.notes }}</p>
+        </div>
+        <div style="aspect-ratio: 16 / 10; background: #E8DDCB; overflow: hidden; display: flex; align-items: flex-end; padding: 18px; box-sizing: border-box"><span style="font-size: 12px; color: #6C5B4C">[ویدیوی Higgsfield · حال‌وهوای {{ result.label }}]</span></div>
+      </div>
+
+      <section aria-labelledby="picks-h" style="display: flex; flex-direction: column; gap: 28px">
+        <h2 id="picks-h" style="margin: 0; font-weight: 300; font-size: 34px; border-top: 1px solid #DDD0BC; padding-top: 24px">سه عطر برای امتحان</h2>
+        <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 32px 24px">
+          <sc-for list="{{ picks }}" as="p" hint-placeholder-count="3">
+            <li>
+              <a href="/Product.dc.html" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #1C1410">
+                <div style="aspect-ratio: 4 / 5; background: #E8DDCB; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-size: 12px; color: #7A4024">{{ p.badge }}</span><span style="font-size: 12px; color: #6C5B4C">[ویدیوی محصول]</span></div>
+                <span style="font-size: 12px; color: #6C5B4C">[برند]</span>
+                <span style="font-size: 21px; line-height: 1.5">[نام عطر]</span>
+                <span style="font-size: 14px; color: #54463B">{{ p.notes }}</span>
+              </a>
+            </li>
+          </sc-for>
+        </ul>
+      </section>
+
+      <section aria-labelledby="send-h" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px 64px; background: #EFE7DA; padding: clamp(28px, 4vw, 56px)">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <h2 id="send-h" style="margin: 0; font-weight: 300; font-size: 34px; line-height: 1.4">این را برای فروشگاه بفرستید</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 2; color: #54463B">پاسخ‌هایتان را می‌خوانیم و از موجودی امروز، پیشنهاد شخصی و قیمت می‌فرستیم. رایگان و بدون تعهد.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #54463B">متن کپی می‌شود و دایرکت لاوین باز می‌شود — فقط جای‌گذاری کنید و بفرستید.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 8px">
+            <a class="lv-btn" href="https://ig.me/m/lavin_gallery__" target="_blank" rel="noopener" onClick="{{ copyMsg }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 32px; background: #1C1410; color: #F7F2EA; text-decoration: none; font-size: 16px; font-weight: 500; border: 1px solid #1C1410">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8"></circle></svg>
+              کپی پیام و ارسال در دایرکت
+            </a>
+            <button type="button" onClick="{{ restart }}" style="appearance: none; background: none; border: 0; min-height: 44px; padding: 0; font: inherit; font-family: Vazirmatn, Tahoma, sans-serif; font-size: 15px; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; color: #1C1410">شروع دوباره</button>
+            <a href="/Notes.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-underline-offset: 6px">گشتن در نت‌ها</a>
+          </div>
+          <p aria-live="polite" style="margin: 0; min-height: 24px; font-size: 14px; color: #7A4024">{{ copyStatus }}</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 14px">متن پیام</span>
+          <pre dir="rtl" style="margin: 0; padding: 16px; background: #F7F2EA; border: 1px solid #DDD0BC; font-family: Vazirmatn, Tahoma, sans-serif; font-size: 13px; line-height: 1.9; color: #54463B; white-space: pre-wrap; user-select: all">{{ message }}</pre>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+</main>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 0, answers: {}, wearNow: '', copy: '' }; }
+  renderVals() {
+    const { step, answers, wearNow, copy } = this.state;
+    const fa = (v) => String(v).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const moods = {
+      fresh: { label: 'تازه و پاک', sub: 'مرکبات، نسیم دریا، برگ سبز', notes: 'برگاموت، لیمو، نرولی، نت‌های دریایی', desc: 'رایحه‌هایی روشن و سبک، مثل پیراهنی تمیز و پنجره‌ای باز. برای هر روز و هوای گرم عالی‌اند.' },
+      floral: { label: 'گلی و لطیف', sub: 'رز، یاس، گل صد تومانی', notes: 'رز، یاس، گل صد تومانی، زنبق', desc: 'رمانتیک و شیک — گلبرگ روی پایه‌ای نرم و پودری. کلاسیکی که از صبح تا شب همراهتان است.' },
+      warm: { label: 'گرم و ادویه‌ای', sub: 'زعفران، عنبر، هل', notes: 'زعفران، عنبر، هل، دارچین', desc: 'رایحه‌هایی گرم و دربرگیرنده با ادویه و رزین. در شب‌های سرد پرشکوه و از نزدیک به‌یادماندنی.' },
+      woody: { label: 'عمیق و چوبی', sub: 'عود، صندل، سدر', notes: 'عود، چوب صندل، سدر، وتیور', desc: 'تیره، نرم و باوقار. چوب و دود که ساعت‌ها می‌ماند و ردی آرام به جا می‌گذارد.' },
+      sweet: { label: 'شیرین و دلنشین', sub: 'وانیل، تونکا، پرالین', notes: 'وانیل، لوبیای تونکا، پرالین، مشک', desc: 'گرمایی نرم و خوراکی — مثل یک شال کشمیر. آرامش‌بخش، نزدیک به پوست و دوست‌داشتنی.' }
+    };
+    const steps = [
+      { key: 'for', type: 'choice', title: 'این عطر برای کیست؟', hint: 'برای هدیه جور دیگری انتخاب می‌کنیم.', options: [['me', 'برای خودم', 'چیزی برای استفادهٔ خودم'], ['gift-her', 'هدیه برای یک خانم', ''], ['gift-him', 'هدیه برای یک آقا', ''], ['gift-any', 'هدیه، هر سبکی', 'یونیسکس یا مطمئن نیستم']] },
+      { key: 'mood', type: 'mood', title: 'کدام حال‌وهوا شما را جذب می‌کند؟', hint: 'به اولین حستان اعتماد کنید.', options: Object.keys(moods).map((k) => [k, moods[k].label, moods[k].sub]) },
+      { key: 'when', type: 'choice', title: 'کی استفاده می‌شود؟', hint: '', options: [['daily', 'هر روز', 'کار، دانشگاه، بیرون رفتن'], ['evening', 'شب‌ها و مهمانی', 'شام، دورهمی'], ['special', 'مناسبت‌های خاص', 'عروسی، جشن'], ['all', 'کمی از همه', '']] },
+      { key: 'season', type: 'choice', title: 'کدام فصل برایتان مهم‌تر است؟', hint: '', options: [['warm', 'بهار و تابستان', 'سبک برای هوای گرم'], ['cold', 'پاییز و زمستان', 'غنی برای هوای سرد'], ['year', 'تمام سال', '']] },
+      { key: 'wear', type: 'text', title: 'چیزی هست که از قبل دوستش دارید؟', hint: 'یک عطر، یک برند یا خاطرهٔ یک بو. خیلی کمکمان می‌کند.', options: [] }
+    ];
+    const done = step >= steps.length;
+    const q = steps[Math.min(step, steps.length - 1)];
+    const chosen = answers[q.key];
+    const cardStyle = (on) => 'appearance: none; display: flex; flex-direction: column; padding: 0; overflow: hidden; background: ' + (on ? '#EFE7DA' : 'transparent') + '; border: 1px solid ' + (on ? '#1C1410' : '#DDD0BC') + '; box-shadow: ' + (on ? 'inset 0 0 0 1px #1C1410' : 'none') + '; font: inherit; font-family: Vazirmatn, Tahoma, sans-serif; color: #1C1410; cursor: pointer';
+    const rowStyle = (on) => 'appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 120px; justify-content: center; padding: 20px 24px; background: ' + (on ? '#1C1410' : 'transparent') + '; border: 1px solid ' + (on ? '#1C1410' : '#CDBDA5') + '; font: inherit; font-family: Vazirmatn, Tahoma, sans-serif; color: ' + (on ? '#F7F2EA' : '#1C1410') + '; cursor: pointer; text-align: start';
+    const options = q.options.map(([id, label, sub]) => ({
+      label, sub, pressed: String(chosen === id),
+      cardStyle: cardStyle(chosen === id), rowStyle: rowStyle(chosen === id),
+      subColor: chosen === id ? '#DDD0BC' : '#54463B',
+      pick: () => this.setState({ answers: { ...answers, [q.key]: id } })
+    }));
+    const cantNext = q.type !== 'text' && !chosen;
+    const labelOf = (s, id) => { const o = s.options.find((x) => x[0] === id); return o ? o[1] : '—'; };
+    const mood = moods[answers.mood] || moods.floral;
+    const message = [
+      'سلام لاوین، عطریاب سایت را پر کردم:',
+      '• برای: ' + labelOf(steps[0], answers.for),
+      '• حال‌وهوا: ' + mood.label,
+      '• زمان استفاده: ' + labelOf(steps[2], answers.when),
+      '• فصل: ' + labelOf(steps[3], answers.season),
+      '• از قبل دوست دارم: ' + (wearNow || '—'),
+      '',
+      'می‌شود چند عطر اورجینال با قیمت پیشنهاد بدهید؟'
+    ].join('\n');
+    const noteList = mood.notes.split('، ');
+    return {
+      inQuiz: !done,
+      done,
+      q: { title: q.title, hint: q.hint, isMood: q.type === 'mood', isChoice: q.type === 'choice', isText: q.type === 'text' },
+      options,
+      stepNum: fa(Math.min(step + 1, steps.length)),
+      stepTotal: fa(steps.length),
+      progress: Math.round(((step + 1) / steps.length) * 100) + '%',
+      atStart: step === 0,
+      backColor: step === 0 ? '#B3A593' : '#1C1410',
+      cantNext,
+      nextLabel: step === steps.length - 1 ? 'دیدن پیشنهادها' : 'بعدی ←',
+      nextStyle: 'appearance: none; min-height: 56px; padding: 0 40px; background: ' + (cantNext ? '#CDBDA5' : '#1C1410') + '; color: ' + (cantNext ? '#1C1410' : '#F7F2EA') + '; border: 1px solid ' + (cantNext ? '#CDBDA5' : '#1C1410') + '; font: inherit; font-family: Vazirmatn, Tahoma, sans-serif; font-size: 16px; font-weight: 500; cursor: ' + (cantNext ? 'not-allowed' : 'pointer'),
+      next: () => { if (!cantNext) this.setState({ step: step + 1 }); },
+      back: () => this.setState({ step: Math.max(0, step - 1) }),
+      restart: () => this.setState({ step: 0, answers: {}, wearNow: '', copy: '' }),
+      wearNow,
+      setWear: (e) => this.setState({ wearNow: e.target.value }),
+      result: mood,
+      picks: [
+        { badge: 'نزدیک‌ترین', notes: mood.label + ' · ' + noteList.slice(0, 2).join('، ') },
+        { badge: 'کمی جسورتر', notes: mood.label + ' · ' + noteList.slice(1, 3).join('، ') },
+        { badge: 'یک انتخاب متفاوت', notes: mood.label + ' · ' + noteList.slice(2, 4).join('، ') }
+      ],
+      message,
+      copyStatus: copy === 'ok' ? 'متن کپی شد — در دایرکت جای‌گذاری کنید و بفرستید.' : copy === 'fail' ? 'کپی خودکار انجام نشد؛ متن کنار را کپی کنید.' : '',
+      copyMsg: () => {
+        try {
+          navigator.clipboard.writeText(message).then(() => this.setState({ copy: 'ok' }), () => this.setState({ copy: 'fail' }));
+        } catch (e) { this.setState({ copy: 'fail' }); }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
