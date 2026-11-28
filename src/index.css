@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Vazirmatn variable font: one file covers weights 200–700. Preloaded in index.html. */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-champagne: #f7f2ea;
+  --color-surface: #efe7da;
+  --color-image: #e8ddcb;
+  --color-line: #ddd0bc;
+  --color-line-strong: #cdbda5;
+  --color-espresso: #1c1410;
+  --color-text-2: #54463b;
+  --color-text-3: #6c5b4c;
+  --color-cognac: #7a4024;
+  --color-cognac-light: #8a4b2a;
+  --color-brass: #c9ae80;
+  --color-footer: #17100c;
+
+  --font-sans: "Vazirmatn", Tahoma, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-champagne text-espresso font-sans antialiased;
+    line-height: 2;
+  }
+
+  ::selection {
+    @apply bg-cognac text-champagne;
+  }
+
+  /* Custom focus ring instead of the default browser blue */
+  :focus-visible {
+    outline: 2px solid var(--color-cognac);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
