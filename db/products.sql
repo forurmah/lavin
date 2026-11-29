@@ -7,7 +7,8 @@
 -- * Bailando perfumes are inspired-by scents: no other brand's name or logo appears anywhere.
 -- * Chevignon notes arrived as one list, not split into top/middle/base.
 --   They sit in notes_top until the owner splits them; the site then shows them as one list.
--- * Images are generated illustrations (server/scripts/make-demo-images.mjs) until real photos arrive.
+-- * Images: the owner's posters cropped by server/scripts/import-photos.mjs; Eros keeps a generated
+--   illustration (server/scripts/make-demo-images.mjs) because its poster shows another brand's logo.
 
 USE lavin;
 
@@ -89,60 +90,29 @@ VALUES
   (17, 'ادو پرفیوم', NULL, NULL, 1, 1),
   (18, 'ادو پرفیوم', NULL, NULL, 1, 1);
 
--- Three illustrations per product: the whole bottle, the cap, a close-up of the glass.
+-- Photos: the owner's posters, cropped to 4:5 around the bottle by server/scripts/import-photos.mjs
+-- (run it once with the photos folder; the files are git-ignored like all product photos).
+-- Eros keeps its illustrations: the poster shows a Versace logo on the bottle (docs/CONTENT.md).
+-- The site builds srcset from the "-800.webp" name: a "-400.webp" file sits next to each one.
 INSERT INTO product_images (product_id, filename, alt, sort_order)
 VALUES
-  (1, 'demo/bailando-savagio-1.svg', 'تصویر نمایشی شیشهٔ Savagio pour homme', 1),
-  (1, 'demo/bailando-savagio-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (1, 'demo/bailando-savagio-3.svg', 'نمای نزدیک شیشه', 3),
-  (2, 'demo/bailando-zhivago-1.svg', 'تصویر نمایشی شیشهٔ Zhivago pour homme', 1),
-  (2, 'demo/bailando-zhivago-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (2, 'demo/bailando-zhivago-3.svg', 'نمای نزدیک شیشه', 3),
-  (3, 'demo/bailando-bentony-intense-1.svg', 'تصویر نمایشی شیشهٔ Bentony Intense', 1),
-  (3, 'demo/bailando-bentony-intense-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (3, 'demo/bailando-bentony-intense-3.svg', 'نمای نزدیک شیشه', 3),
-  (4, 'demo/bailando-crystalino-1.svg', 'تصویر نمایشی شیشهٔ Crystalino', 1),
-  (4, 'demo/bailando-crystalino-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (4, 'demo/bailando-crystalino-3.svg', 'نمای نزدیک شیشه', 3),
+  (1, 'products/bailando-savagio-800.webp', 'شیشهٔ Savagio pour homme', 1),
+  (2, 'products/bailando-zhivago-800.webp', 'شیشهٔ Zhivago pour homme', 1),
+  (3, 'products/bailando-bentony-intense-800.webp', 'شیشهٔ Bentony Intense', 1),
+  (4, 'products/bailando-crystalino-800.webp', 'شیشهٔ Crystalino', 1),
   (5, 'demo/bailando-eros-1.svg', 'تصویر نمایشی شیشهٔ Eros', 1),
   (5, 'demo/bailando-eros-2.svg', 'جزئیات درپوش و برچسب', 2),
   (5, 'demo/bailando-eros-3.svg', 'نمای نزدیک شیشه', 3),
-  (6, 'demo/bailando-montana-legendo-1.svg', 'تصویر نمایشی شیشهٔ Montana Legendo', 1),
-  (6, 'demo/bailando-montana-legendo-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (6, 'demo/bailando-montana-legendo-3.svg', 'نمای نزدیک شیشه', 3),
-  (7, 'demo/bailando-ch-man-1.svg', 'تصویر نمایشی شیشهٔ CH Man', 1),
-  (7, 'demo/bailando-ch-man-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (7, 'demo/bailando-ch-man-3.svg', 'نمای نزدیک شیشه', 3),
-  (8, 'demo/bailando-in-black-1.svg', 'تصویر نمایشی شیشهٔ In Black pour homme', 1),
-  (8, 'demo/bailando-in-black-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (8, 'demo/bailando-in-black-3.svg', 'نمای نزدیک شیشه', 3),
-  (9, 'demo/bailando-good-girlo-1.svg', 'تصویر نمایشی شیشهٔ Good Girlo pour femme', 1),
-  (9, 'demo/bailando-good-girlo-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (9, 'demo/bailando-good-girlo-3.svg', 'نمای نزدیک شیشه', 3),
-  (10, 'demo/bailando-paradise-roll-on-1.svg', 'تصویر نمایشی مام رول‌آن Paradise', 1),
-  (10, 'demo/bailando-paradise-roll-on-2.svg', 'جزئیات درپوش', 2),
-  (10, 'demo/bailando-paradise-roll-on-3.svg', 'نمای نزدیک شیشه', 3),
-  (11, 'demo/bailando-summer-scent-roll-on-1.svg', 'تصویر نمایشی مام رول‌آن Summer Scent', 1),
-  (11, 'demo/bailando-summer-scent-roll-on-2.svg', 'جزئیات درپوش', 2),
-  (11, 'demo/bailando-summer-scent-roll-on-3.svg', 'نمای نزدیک شیشه', 3),
-  (12, 'demo/bailando-night-code-roll-on-1.svg', 'تصویر نمایشی مام رول‌آن Night Code', 1),
-  (12, 'demo/bailando-night-code-roll-on-2.svg', 'جزئیات درپوش', 2),
-  (12, 'demo/bailando-night-code-roll-on-3.svg', 'نمای نزدیک شیشه', 3),
-  (13, 'demo/chevignon-best-of-1.svg', 'تصویر نمایشی شیشهٔ Best of Chevignon', 1),
-  (13, 'demo/chevignon-best-of-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (13, 'demo/chevignon-best-of-3.svg', 'نمای نزدیک شیشه', 3),
-  (14, 'demo/chevignon-togs-unlimited-1.svg', 'تصویر نمایشی شیشهٔ Togs Unlimited', 1),
-  (14, 'demo/chevignon-togs-unlimited-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (14, 'demo/chevignon-togs-unlimited-3.svg', 'نمای نزدیک شیشه', 3),
-  (15, 'demo/chevignon-togs-unlimited-white-1.svg', 'تصویر نمایشی شیشهٔ Togs Unlimited White', 1),
-  (15, 'demo/chevignon-togs-unlimited-white-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (15, 'demo/chevignon-togs-unlimited-white-3.svg', 'نمای نزدیک شیشه', 3),
-  (16, 'demo/chevignon-togs-original-green-1.svg', 'تصویر نمایشی شیشهٔ Togs Unlimited the Original Green', 1),
-  (16, 'demo/chevignon-togs-original-green-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (16, 'demo/chevignon-togs-original-green-3.svg', 'نمای نزدیک شیشه', 3),
-  (17, 'demo/chevignon-togs-original-burgundy-1.svg', 'تصویر نمایشی شیشهٔ Togs Unlimited the Original Burgundy', 1),
-  (17, 'demo/chevignon-togs-original-burgundy-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (17, 'demo/chevignon-togs-original-burgundy-3.svg', 'نمای نزدیک شیشه', 3),
-  (18, 'demo/chevignon-togs-original-blue-1.svg', 'تصویر نمایشی شیشهٔ Togs Unlimited the Original Blue', 1),
-  (18, 'demo/chevignon-togs-original-blue-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (18, 'demo/chevignon-togs-original-blue-3.svg', 'نمای نزدیک شیشه', 3);
+  (6, 'products/bailando-montana-legendo-800.webp', 'شیشهٔ Montana Legendo', 1),
+  (7, 'products/bailando-ch-man-800.webp', 'شیشهٔ CH Man', 1),
+  (8, 'products/bailando-in-black-800.webp', 'شیشهٔ In Black pour homme', 1),
+  (9, 'products/bailando-good-girlo-800.webp', 'شیشهٔ Good Girlo pour femme', 1),
+  (10, 'products/bailando-paradise-roll-on-800.webp', 'شیشهٔ Paradise', 1),
+  (11, 'products/bailando-summer-scent-roll-on-800.webp', 'شیشهٔ Summer Scent', 1),
+  (12, 'products/bailando-night-code-roll-on-800.webp', 'شیشهٔ Night Code', 1),
+  (13, 'products/chevignon-best-of-800.webp', 'شیشهٔ Best of Chevignon', 1),
+  (14, 'products/chevignon-togs-unlimited-800.webp', 'شیشهٔ Togs Unlimited', 1),
+  (15, 'products/chevignon-togs-unlimited-white-800.webp', 'شیشهٔ Togs Unlimited White', 1),
+  (16, 'products/chevignon-togs-original-green-800.webp', 'شیشهٔ Togs Unlimited the Original Green', 1),
+  (17, 'products/chevignon-togs-original-burgundy-800.webp', 'شیشهٔ Togs Unlimited the Original Burgundy', 1),
+  (18, 'products/chevignon-togs-original-blue-800.webp', 'شیشهٔ Togs Unlimited the Original Blue', 1);

@@ -17,7 +17,11 @@ The contract and the rules are in [`docs/BACKEND.md`](../docs/BACKEND.md).
 | `npm test` | integration tests against the local database (MySQL must be running) |
 | `npm run build` | compile to `dist/` |
 | `npm start` | run the compiled API |
+| `npm run photos -- "<photos folder>"` | crop the owner's posters to 4:5 WebP (400 + 800 wide) in `uploads/products/` — needs ffmpeg |
 | `npm run images` | regenerate the demo bottle illustrations in `uploads/demo/` |
+
+Product photos are git-ignored. On a fresh clone, run `npm run photos` once with the owner's photos folder,
+otherwise those products show the empty image box.
 
 For the whole site in one process (after `npm run build` in the project root):
 `node dist/index.js --site` serves the API **and** the built frontend on port 4000.

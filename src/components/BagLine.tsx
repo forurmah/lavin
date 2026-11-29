@@ -14,7 +14,7 @@ export function BagLine({ item }: BagLineProps) {
   return (
     <li className="grid grid-cols-[96px_minmax(0,1fr)] gap-5 border-b border-line py-7 sm:grid-cols-[112px_minmax(0,1fr)] sm:gap-6">
       <Link to={`/product/${item.slug}`} tabIndex={-1} aria-hidden="true">
-        <Img src={item.imageUrl} alt="" ratio="4/5" />
+        <Img src={item.imageUrl} alt="" ratio="4/5" sizes="112px" />
       </Link>
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
