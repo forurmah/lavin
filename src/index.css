@@ -39,7 +39,29 @@
   /* Custom focus ring instead of the default browser blue */
   :focus-visible {
     outline: 2px solid var(--color-cognac);
-    outline-offset: 2px;
+    outline-offset: 3px;
+  }
+
+  /* On dark sections the cognac ring disappears, so it switches to brass there */
+  .on-dark :focus-visible {
+    outline-color: var(--color-brass);
+  }
+
+  /* No grey flash when tapping on phones (Instagram's in-app browser included) */
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  /* Latin product names inside Persian text keep their own direction */
+  bdi {
+    unicode-bidi: isolate;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -51,5 +73,22 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* Slow float for the hero bottle illustration; off under reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
