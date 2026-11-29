@@ -1,4 +1,5 @@
 import type { RouteObject } from 'react-router'
+import { BagProvider } from './components/BagProvider'
 import { Layout } from './components/Layout'
 import About from './pages/About'
 import Bag from './pages/Bag'
@@ -12,7 +13,11 @@ import Product from './pages/Product'
 /** v1 routes from docs/design/README.md. Exported separately so tests can use a memory router. */
 export const routes: RouteObject[] = [
   {
-    element: <Layout />,
+    element: (
+      <BagProvider>
+        <Layout />
+      </BagProvider>
+    ),
     children: [
       { path: '/', element: <Home /> },
       { path: '/shop/:category', element: <Category /> },

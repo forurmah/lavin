@@ -7,43 +7,43 @@ export type AsyncState<T> = {
   retry: () => void
 }
 
-type Snapshot<T> = { key: string; data: T | undefined; error: Error | null; loading: boolean }
+/** The last finished request: which key and attempt it answered, and its result. */
+type Result<T> = { key: string; attempt: number; data: T | undefined; error: Error | null }
 
 /**
  * Runs `load` and tracks {data, loading, error}. It runs again whenever `key` changes
  * (e.g. the filters in the URL) and when `retry()` is called. A request that is no longer needed
  * (the user moved on) is cancelled through the AbortSignal, so an old answer never overwrites a new one.
+ *
+ * "Loading" is not stored: it is worked out during render. If the last result doesn't belong to the
+ * current key and attempt, we are still waiting for it.
  */
 export function useAsync<T>(load: (signal: AbortSignal) => Promise<T>, key: string): AsyncState<T> {
   const [attempt, setAttempt] = useState(0)
-  const [state, setState] = useState<Snapshot<T>>({ key, data: undefined, error: null, loading: true })
+  const [result, setResult] = useState<Result<T> | null>(null)
 
   // Always calls the latest `load` without making the effect re-run when the function identity changes.
   const run = useEffectEvent((signal: AbortSignal) => load(signal))
 
   useEffect(() => {
     const controller = new AbortController()
-    setState((prev) => ({ key, data: prev.key === key ? prev.data : undefined, error: null, loading: true }))
-
     run(controller.signal).then(
       (data) => {
-        if (!controller.signal.aborted) setState({ key, data, error: null, loading: false })
+        if (!controller.signal.aborted) setResult({ key, attempt, data, error: null })
       },
       (err: unknown) => {
         if (controller.signal.aborted) return
-        setState({ key, data: undefined, error: err instanceof Error ? err : new Error(String(err)), loading: false })
+        setResult({ key, attempt, data: undefined, error: err instanceof Error ? err : new Error(String(err)) })
       },
     )
-
     return () => controller.abort()
   }, [key, attempt])
 
-  // Until the effect has started for a new key, report "loading" rather than the previous key's data.
-  const current = state.key === key
+  const current = result !== null && result.key === key && result.attempt === attempt
   return {
-    data: current ? state.data : undefined,
-    loading: current ? state.loading : true,
-    error: current ? state.error : null,
+    data: current ? result.data : undefined,
+    loading: !current,
+    error: current ? result.error : null,
     retry: () => setAttempt((n) => n + 1),
   }
 }
