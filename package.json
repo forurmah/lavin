@@ -10,7 +10,8 @@
     "lint": "oxlint",
     "test": "node scripts/vitest.mjs run",
     "test:watch": "node scripts/vitest.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "demo": "npm run build && npm --prefix server run build && node server/dist/index.js --site --lan"
   },
   "dependencies": {
     "embla-carousel-react": "^8.6.0",
