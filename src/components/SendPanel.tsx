@@ -22,7 +22,7 @@ export function SendPanel() {
       <h2 id="send-h" className="text-[26px] leading-[1.5] font-light sm:text-[30px]">
         سبد را در دایرکت بفرستید
       </h2>
-      <ol className="flex list-decimal flex-col gap-1.5 ps-5 text-sm leading-[1.9] text-text-2">
+      <ol className="flex list-[persian] flex-col gap-1.5 ps-5 text-sm leading-[1.9] text-text-2">
         <li>با دکمهٔ زیر، متن سفارش کپی می‌شود.</li>
         <li>دایرکت اینستاگرام لاوین باز می‌شود.</li>
         <li>متن را جای‌گذاری کنید و بفرستید؛ قیمت و موجودی را اعلام می‌کنیم.</li>
