@@ -27,3 +27,8 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Product photos: only .gitkeep and the generated demo illustrations are committed
+server/uploads/*
+!server/uploads/.gitkeep
+!server/uploads/demo/

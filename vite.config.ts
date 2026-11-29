@@ -9,5 +9,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
+    // only the frontend; server/ has its own Vitest config and needs MySQL
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 })
