@@ -3,7 +3,8 @@ import { useState } from 'react'
 type Ratio = '4/5' | '1/1' | '3/4' | '16/7'
 
 type ImgProps = {
-  src: string
+  /** null = no photo yet: the calm image-token box is shown on its own. */
+  src: string | null
   alt: string
   ratio?: Ratio
   /** Above the fold: load immediately with high priority. Everything else is lazy. */
@@ -32,7 +33,7 @@ export function Img({ src, alt, ratio = '4/5', priority = false, srcSet, sizes, 
 
   return (
     <div className={`relative overflow-hidden bg-image ${ratios[ratio]} ${className}`}>
-      {!failed && (
+      {src && !failed && (
         <img
           // a cached image can finish before React attaches onLoad
           ref={(node) => {

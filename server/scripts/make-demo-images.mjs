@@ -1,7 +1,8 @@
 // Generates calm SVG still-lifes for the demo catalog: one bottle per product, drawn from the
-// bottle descriptions in docs/CONTENT.md, on the image-token background. Two files per product:
+// bottle descriptions in docs/CONTENT.md, on the image-token background. Three files per product:
 //   <slug>-1.svg  the whole bottle (4:5)
-//   <slug>-2.svg  a closer crop of the cap and label (4:5)
+//   <slug>-2.svg  a closer crop of the cap (4:5)
+//   <slug>-3.svg  a close-up of the label and glass (4:5)
 // Run: node server/scripts/make-demo-images.mjs
 // Replace with real photos later: put them in server/uploads/ and update product_images.
 
@@ -114,7 +115,7 @@ function bottle(p) {
     </linearGradient>
     <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>`
 
-  return { body: parts.join('\n    '), defs, capTop: cy, floor }
+  return { body: parts.join('\n    '), defs, capTop: cy, floor, labelY }
 }
 
 function svg(p, viewBox) {
@@ -138,5 +139,7 @@ for (const p of products) {
   // closer crop: 440 × 550 keeps the 4:5 ratio, starting just above the cap
   const top = Math.max(0, b.capTop - 70)
   writeFileSync(join(outDir, `${p.slug}-2.svg`), svg(p, `180 ${top} 440 550`))
+  // label close-up: 360 × 450, centred on the label
+  writeFileSync(join(outDir, `${p.slug}-3.svg`), svg(p, `220 ${Math.round(b.labelY - 225)} 360 450`))
 }
-console.log(`Wrote ${products.length * 2} images to ${outDir}`)
+console.log(`Wrote ${products.length * 3} images to ${outDir}`)

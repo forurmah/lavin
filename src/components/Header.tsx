@@ -86,7 +86,7 @@ export function Header({ bagCount }: HeaderProps) {
 
       <nav aria-label="منوی اصلی" className="border-y border-line">
         <ul
-          className={`${wide} flex snap-x gap-x-[clamp(20px,3vw,44px)] overflow-x-auto [scrollbar-width:none] justify-[safe_center] [&::-webkit-scrollbar]:hidden`}
+          className={`${wide} flex snap-x gap-x-[clamp(20px,3vw,44px)] justify-start overflow-x-auto [scrollbar-width:none] md:justify-center [&::-webkit-scrollbar]:hidden`}
         >
           {nav.map((item) => (
             <li key={item.to} className="shrink-0 snap-start">
