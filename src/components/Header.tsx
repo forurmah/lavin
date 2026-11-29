@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router'
 import { toFaDigits } from '../lib/format'
 import { shop } from '../lib/shop'
 import { BagIcon, ChatIcon, PinIcon } from './icons'
+import { Lotus } from './Lotus'
 
 type HeaderProps = {
   bagCount: number
@@ -55,6 +56,7 @@ export function Header({ bagCount }: HeaderProps) {
         </Link>
 
         <Link to="/" aria-label={`${shop.name} — صفحهٔ اصلی`} className="flex flex-col items-center gap-2">
+          <Lotus size={26} className="mb-1 text-brass" />
           <span className="text-[clamp(30px,3.4vw,42px)] leading-none font-extralight tracking-[0.04em]">
             {shop.nameShort}
           </span>
