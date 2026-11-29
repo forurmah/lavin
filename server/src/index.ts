@@ -12,7 +12,14 @@ const host = lan ? '0.0.0.0' : '127.0.0.1'
 
 const app = createApp({ serveSite })
 
-const server = app.listen(env.PORT, host, () => {
+// Express 5 calls this callback with an error when listening fails (e.g. the port is already taken),
+// so check it before announcing that the server is up.
+const server = app.listen(env.PORT, host, (error?: Error) => {
+  if (error) {
+    console.error(`Could not start on port ${env.PORT}: ${error.message}`)
+    console.error('Is another copy of the API already running? Stop it, or set a different PORT in server/.env.')
+    process.exit(1)
+  }
   console.log(`Lavin API on http://localhost:${env.PORT}${serveSite ? ' (with the built site)' : ''}`)
   if (lan) {
     const addresses = Object.values(networkInterfaces())
