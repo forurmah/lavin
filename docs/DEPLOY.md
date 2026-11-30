@@ -7,7 +7,8 @@ no database or server that can stop. Any static host works.
 
 1. Start MySQL (XAMPP Control Panel → Start) and edit products in HeidiSQL.
 2. `cd server && npm run export` — copies the catalog and photos into the site.
-3. `npm run build` in the project root. It fails on purpose if the catalog is empty or a photo is missing.
+3. `npm test` in the project root — it fails on purpose if the catalog is empty or a photo is missing.
+   Then `npm run build`.
 4. Upload the **contents** of `dist/` to the host, replacing the old files.
 
 MySQL can be stopped again afterwards. The live site never talks to it.
