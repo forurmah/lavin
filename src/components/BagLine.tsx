@@ -21,7 +21,7 @@ export function BagLine({ item }: BagLineProps) {
           <span className="text-xs text-text-3">
             {item.brand} · <bdi dir="ltr">{item.code}</bdi>
           </span>
-          <Link to={`/product/${item.slug}`} className="text-[19px] leading-[1.5] hover:text-cognac sm:text-[21px]">
+          <Link to={`/product/${item.slug}`} className="inline-flex min-h-11 items-center text-[19px] leading-[1.5] hover:text-cognac sm:text-[21px]">
             <bdi>{item.name}</bdi>
           </Link>
           <span className="text-sm text-text-2">{item.variantLabel}</span>
@@ -36,7 +36,7 @@ export function BagLine({ item }: BagLineProps) {
             type="button"
             onClick={() => bag.remove(item.variantId)}
             aria-label={`حذف ${item.name} از سبد`}
-            className="min-h-11 text-sm text-text-2 underline underline-offset-[6px] transition-colors duration-300 hover:text-cognac"
+            className="min-h-11 min-w-11 text-sm text-text-2 underline underline-offset-[6px] transition-colors duration-300 hover:text-cognac"
           >
             حذف
           </button>

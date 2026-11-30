@@ -18,7 +18,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
             <Fragment key={item.label}>
               <li>
                 {item.to && !last ? (
-                  <Link to={item.to} className="inline-flex min-h-11 items-center transition-colors duration-300 hover:text-cognac">
+                  <Link to={item.to} className="inline-flex min-h-11 min-w-11 items-center transition-colors duration-300 hover:text-cognac">
                     {item.label}
                   </Link>
                 ) : (

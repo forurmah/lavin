@@ -3,7 +3,7 @@ import { toFaDigits } from '../lib/format'
 import { isKnown, shop } from '../lib/shop'
 
 const linkClass =
-  'inline-flex min-h-11 items-center text-sm text-champagne transition-colors duration-300 hover:text-brass'
+  'inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-champagne transition-colors duration-300 hover:text-brass'
 
 /** Footer from docs/design/Footer.dc.html. Unknown facts (phone, hours) are hidden, not shown as brackets. */
 export function Footer() {

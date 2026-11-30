@@ -53,7 +53,7 @@ export function Img({ src, alt, ratio = '4/5', priority = false, srcSet, sizes, 
           onError={() => setFailed(true)}
           className={`absolute inset-0 size-full object-cover transition-[opacity,transform] duration-700 ease-out ${
             loaded ? 'opacity-100' : 'opacity-0'
-          } ${zoomOnHover ? 'group-hover:scale-[1.03]' : ''}`}
+          } ${zoomOnHover ? 'motion-safe:group-hover:scale-[1.03]' : ''}`}
         />
       )}
     </div>

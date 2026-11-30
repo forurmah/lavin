@@ -88,7 +88,7 @@ function FilterGroup({ label, options }: { label: string; options: Option[] }) {
             aria-current={o.active ? 'true' : undefined}
             // spoken as «مردانه، ۱۰ محصول» instead of the run-together «مردانه۱۰»
             aria-label={`${o.label}، ${toFaDigits(o.count)} محصول`}
-            className={`group inline-flex min-h-11 items-baseline gap-1 pt-2.5 text-[15px] transition-colors duration-500 ease-out ${
+            className={`group inline-flex min-h-11 min-w-11 items-baseline gap-1 pt-2.5 text-[15px] transition-colors duration-500 ease-out ${
               o.active ? 'text-espresso' : 'text-text-3 hover:text-espresso'
             }`}
           >
@@ -100,7 +100,7 @@ function FilterGroup({ label, options }: { label: string; options: Option[] }) {
               {o.label}
             </span>
             {/* raised like a footnote number, so it clearly belongs to its own word */}
-            <span className="-translate-y-1.5 text-[10px] text-text-3 tabular-nums">{toFaDigits(o.count)}</span>
+            <span className="-translate-y-1.5 text-xs text-text-3 tabular-nums">{toFaDigits(o.count)}</span>
           </Link>
         </li>
       ))}

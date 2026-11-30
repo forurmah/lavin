@@ -28,17 +28,17 @@ export function Header({ bagCount }: HeaderProps) {
     <header className="bg-champagne text-espresso">
       <a
         href="#main"
-        className="absolute -start-[9999px] top-2 z-50 bg-champagne px-3.5 py-2 text-sm focus:start-4"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:bg-champagne focus:px-4 focus:text-sm"
       >
         رفتن به محتوا
       </a>
 
       <div className="on-dark bg-espresso text-image">
-        <div className={`${wide} flex min-h-10 items-center justify-center gap-6 text-xs font-light tracking-[0.02em] sm:justify-between`}>
+        <div className={`${wide} flex min-h-11 items-center justify-center gap-6 text-xs font-light tracking-[0.02em] sm:justify-between`}>
           <p className="hidden sm:block">{shop.tagline} · ارسال به سراسر ایران</p>
           <a
             href={shop.instagram.dmUrl}
-            className="inline-flex min-h-10 items-center text-brass transition-colors duration-300 hover:text-image"
+            className="inline-flex min-h-11 items-center text-brass transition-colors duration-300 hover:text-image"
           >
             مشاورهٔ رایگان انتخاب عطر در دایرکت ←
           </a>
@@ -48,7 +48,7 @@ export function Header({ bagCount }: HeaderProps) {
       <div className={`${wide} grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 pt-6 pb-5 md:pt-7`}>
         <Link
           to="/contact"
-          className="inline-flex min-h-11 items-center gap-2.5 justify-self-start text-[15px] transition-colors duration-300 hover:text-cognac"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2.5 justify-self-start text-[15px] transition-colors duration-300 hover:text-cognac"
           aria-label="فروشگاه در رشت"
         >
           <PinIcon size={24} />
@@ -96,7 +96,7 @@ export function Header({ bagCount }: HeaderProps) {
                 to={item.to}
                 title={item.title}
                 className={({ isActive }) =>
-                  `-mb-px inline-flex min-h-[52px] items-center border-b text-[15px] tracking-[0.03em] md:text-base whitespace-nowrap transition-colors duration-300 hover:text-cognac ${
+                  `-mb-px inline-flex min-h-[52px] min-w-11 items-center justify-center border-b text-[15px] tracking-[0.03em] md:text-base whitespace-nowrap transition-colors duration-300 hover:text-cognac ${
                     isActive ? 'border-cognac font-medium text-cognac' : 'border-transparent font-light'
                   }`
                 }
