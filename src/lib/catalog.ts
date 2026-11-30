@@ -93,6 +93,8 @@ export const MOOD_INFO: Record<Mood, MoodInfo> = {
     line: 'گلبرگ روی پوست؛ رمانتیک و شیک، از صبح تا شب همراه.',
     notes: 'رز، یاس، زنبق، گل صد تومانی',
     bg: '#F1E8DB', fg: '#1C1410', fg2: '#54463B', ghost: '#E6DACA', glow: '#E9DFD0', liquid: '#B9826B',
+    // Note: shows Dior's Miss Dior (not sold by Lavin, other brand's name visible); owner's choice, 30 Nov 2026
+    photo: '/media/mood-floral-800.webp',
   },
   sweet: {
     title: 'شیرین و دلنشین',
