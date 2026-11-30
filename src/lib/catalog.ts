@@ -119,5 +119,7 @@ export const MOOD_INFO: Record<Mood, MoodInfo> = {
     line: 'شبی که دیر تمام می‌شود. چوب و دود؛ ساعت‌ها می‌ماند و ردی آرام به جا می‌گذارد.',
     notes: 'عود، چوب صندل، سدر، خس‌خس',
     bg: '#2A1D17', fg: '#F7F2EA', fg2: '#D9C6A8', ghost: '#36271F', glow: '#3D2C23', liquid: '#5A1F1A',
+    // Note: shows Tom Ford's Tobacco Vanille (not sold by Lavin, other brand's name visible); owner's choice, 30 Nov 2026
+    photo: '/media/mood-woody-800.webp',
   },
 }
