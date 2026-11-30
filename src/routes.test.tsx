@@ -1,8 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { routes } from './routes'
-import { mockApi } from './test/api-mock'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
@@ -12,10 +11,6 @@ function renderAt(path: string) {
 const notFoundTitle = 'این صفحه مثل عطر، پریده است.'
 
 describe('routes', () => {
-  beforeEach(() => {
-    mockApi()
-  })
-
   it.each([
     ['/', 'عطر اورجینال'],
     ['/shop/perfume', 'عطر و ادکلن'],
@@ -29,7 +24,7 @@ describe('routes', () => {
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(title)
   })
 
-  it('shows a product loaded from the API', async () => {
+  it('shows a product from the catalog', async () => {
     renderAt('/product/chevignon-best-of')
     expect(await screen.findByRole('heading', { level: 1, name: 'Best of Chevignon' })).toBeInTheDocument()
     // the code appears in the subtitle and in the price line
@@ -39,7 +34,7 @@ describe('routes', () => {
   it('lists products on a category page with a count', async () => {
     renderAt('/shop/perfume')
     expect(await screen.findByText('Best of Chevignon')).toBeInTheDocument()
-    expect(screen.getByText('۱ محصول')).toBeInTheDocument()
+    expect(screen.getByText('۱۵ محصول')).toBeInTheDocument()
   })
 
   it('shows the designed empty state when a category has no products', async () => {

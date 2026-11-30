@@ -1,0 +1,694 @@
+[
+  {
+    "id": 1,
+    "slug": "bailando-savagio",
+    "code": "LV-01",
+    "brand": "بایلندو",
+    "name": "Savagio pour homme",
+    "category": "perfume",
+    "subcategory": "men",
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-savagio-800.webp",
+      "alt": "شیشهٔ Savagio pour homme"
+    },
+    "fromPrice": null,
+    "description": "ادو پرفیوم مردانهٔ بایلندو در شیشهٔ استوانه‌ای نقره‌ای. نت‌ها به‌زودی اضافه می‌شود؛ تا آن موقع در دایرکت بپرسید.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-savagio-800.webp",
+        "alt": "شیشهٔ Savagio pour homme"
+      }
+    ],
+    "variants": [
+      {
+        "id": 37,
+        "label": "ادو پرفیوم · ۱۰۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 2,
+    "slug": "bailando-zhivago",
+    "code": "LV-02",
+    "brand": "بایلندو",
+    "name": "Zhivago pour homme",
+    "category": "perfume",
+    "subcategory": "men",
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-zhivago-800.webp",
+      "alt": "شیشهٔ Zhivago pour homme"
+    },
+    "fromPrice": null,
+    "description": "ادو پرفیوم مردانهٔ بایلندو در شیشهٔ مکعبی مشکی. نت‌ها به‌زودی اضافه می‌شود؛ تا آن موقع در دایرکت بپرسید.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-zhivago-800.webp",
+        "alt": "شیشهٔ Zhivago pour homme"
+      }
+    ],
+    "variants": [
+      {
+        "id": 38,
+        "label": "ادو پرفیوم · ۱۰۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 3,
+    "slug": "bailando-bentony-intense",
+    "code": "LV-03",
+    "brand": "بایلندو",
+    "name": "Bentony Intense",
+    "category": "perfume",
+    "subcategory": null,
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-bentony-intense-800.webp",
+      "alt": "شیشهٔ Bentony Intense"
+    },
+    "fromPrice": null,
+    "description": "ادو پرفیوم بایلندو در شیشه‌ای که از مشکی به شفاف می‌رسد. نت‌ها به‌زودی اضافه می‌شود؛ تا آن موقع در دایرکت بپرسید.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-bentony-intense-800.webp",
+        "alt": "شیشهٔ Bentony Intense"
+      }
+    ],
+    "variants": [
+      {
+        "id": 39,
+        "label": "ادو پرفیوم · ۱۰۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 4,
+    "slug": "bailando-crystalino",
+    "code": "LV-04",
+    "brand": "بایلندو",
+    "name": "Crystalino",
+    "category": "perfume",
+    "subcategory": null,
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-crystalino-800.webp",
+      "alt": "شیشهٔ Crystalino"
+    },
+    "fromPrice": null,
+    "description": "ادو پرفیوم بایلندو در شیشهٔ مکعبی زرشکی با نوشتهٔ طلایی. نت‌ها به‌زودی اضافه می‌شود؛ تا آن موقع در دایرکت بپرسید.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-crystalino-800.webp",
+        "alt": "شیشهٔ Crystalino"
+      }
+    ],
+    "variants": [
+      {
+        "id": 40,
+        "label": "ادو پرفیوم · ۱۰۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 5,
+    "slug": "bailando-eros",
+    "code": "LV-05",
+    "brand": "بایلندو",
+    "name": "Eros",
+    "category": "perfume",
+    "subcategory": null,
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/demo/bailando-eros-1.svg",
+      "alt": "تصویر نمایشی شیشهٔ Eros"
+    },
+    "fromPrice": null,
+    "description": "ادو پرفیوم بایلندو در شیشهٔ آبی. نت‌ها به‌زودی اضافه می‌شود؛ تا آن موقع در دایرکت بپرسید.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/demo/bailando-eros-1.svg",
+        "alt": "تصویر نمایشی شیشهٔ Eros"
+      },
+      {
+        "url": "/uploads/demo/bailando-eros-2.svg",
+        "alt": "جزئیات درپوش و برچسب"
+      },
+      {
+        "url": "/uploads/demo/bailando-eros-3.svg",
+        "alt": "نمای نزدیک شیشه"
+      }
+    ],
+    "variants": [
+      {
+        "id": 41,
+        "label": "ادو پرفیوم · ۱۰۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 6,
+    "slug": "bailando-montana-legendo",
+    "code": "LV-06",
+    "brand": "بایلندو",
+    "name": "Montana Legendo",
+    "category": "perfume",
+    "subcategory": null,
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-montana-legendo-800.webp",
+      "alt": "شیشهٔ Montana Legendo"
+    },
+    "fromPrice": null,
+    "description": "ادو پرفیوم بایلندو در شیشهٔ مشکی مات با حلقهٔ نقره‌ای. نت‌ها به‌زودی اضافه می‌شود؛ تا آن موقع در دایرکت بپرسید.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-montana-legendo-800.webp",
+        "alt": "شیشهٔ Montana Legendo"
+      }
+    ],
+    "variants": [
+      {
+        "id": 42,
+        "label": "ادو پرفیوم · ۱۰۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 7,
+    "slug": "bailando-ch-man",
+    "code": "LV-07",
+    "brand": "بایلندو",
+    "name": "CH Man",
+    "category": "perfume",
+    "subcategory": "men",
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-ch-man-800.webp",
+      "alt": "شیشهٔ CH Man"
+    },
+    "fromPrice": null,
+    "description": "ادو پرفیوم مردانهٔ بایلندو. نت‌ها به‌زودی اضافه می‌شود؛ تا آن موقع در دایرکت بپرسید.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-ch-man-800.webp",
+        "alt": "شیشهٔ CH Man"
+      }
+    ],
+    "variants": [
+      {
+        "id": 43,
+        "label": "ادو پرفیوم · ۱۰۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 8,
+    "slug": "bailando-in-black",
+    "code": "LV-08",
+    "brand": "بایلندو",
+    "name": "In Black pour homme",
+    "category": "perfume",
+    "subcategory": "men",
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-in-black-800.webp",
+      "alt": "شیشهٔ In Black pour homme"
+    },
+    "fromPrice": null,
+    "description": "ادو پرفیوم مردانهٔ بایلندو در شیشهٔ مشکی با شانهٔ طلایی. نت‌ها به‌زودی اضافه می‌شود؛ تا آن موقع در دایرکت بپرسید.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-in-black-800.webp",
+        "alt": "شیشهٔ In Black pour homme"
+      }
+    ],
+    "variants": [
+      {
+        "id": 44,
+        "label": "ادو پرفیوم · ۱۰۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 9,
+    "slug": "bailando-good-girlo",
+    "code": "LV-09",
+    "brand": "بایلندو",
+    "name": "Good Girlo pour femme",
+    "category": "perfume",
+    "subcategory": "women",
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-good-girlo-800.webp",
+      "alt": "شیشهٔ Good Girlo pour femme"
+    },
+    "fromPrice": null,
+    "description": "ادو پرفیوم زنانهٔ بایلندو در شیشهٔ مشکی مات با قاب طلایی. نت‌ها به‌زودی اضافه می‌شود؛ تا آن موقع در دایرکت بپرسید.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-good-girlo-800.webp",
+        "alt": "شیشهٔ Good Girlo pour femme"
+      }
+    ],
+    "variants": [
+      {
+        "id": 45,
+        "label": "ادو پرفیوم · ۱۰۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 10,
+    "slug": "bailando-paradise-roll-on",
+    "code": "LV-10",
+    "brand": "بایلندو",
+    "name": "Paradise",
+    "category": "accessory",
+    "subcategory": "body",
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-paradise-roll-on-800.webp",
+      "alt": "شیشهٔ Paradise"
+    },
+    "fromPrice": null,
+    "description": "مام رول‌آن ضدتعریق با رایحهٔ ادو پرفیوم و ماندگاری ۴۸ ساعته. پوست را تمیز و تازه نگه می‌دارد.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-paradise-roll-on-800.webp",
+        "alt": "شیشهٔ Paradise"
+      }
+    ],
+    "variants": [
+      {
+        "id": 46,
+        "label": "مام رول‌آن · ۵۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 11,
+    "slug": "bailando-summer-scent-roll-on",
+    "code": "LV-11",
+    "brand": "بایلندو",
+    "name": "Summer Scent",
+    "category": "accessory",
+    "subcategory": "body",
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-summer-scent-roll-on-800.webp",
+      "alt": "شیشهٔ Summer Scent"
+    },
+    "fromPrice": null,
+    "description": "مام رول‌آن ضدتعریق با رایحهٔ ادو پرفیوم و ماندگاری ۴۸ ساعته. پوست را تمیز و تازه نگه می‌دارد.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-summer-scent-roll-on-800.webp",
+        "alt": "شیشهٔ Summer Scent"
+      }
+    ],
+    "variants": [
+      {
+        "id": 47,
+        "label": "مام رول‌آن · ۵۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 12,
+    "slug": "bailando-night-code-roll-on",
+    "code": "LV-12",
+    "brand": "بایلندو",
+    "name": "Night Code",
+    "category": "accessory",
+    "subcategory": "body",
+    "mood": null,
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/bailando-night-code-roll-on-800.webp",
+      "alt": "شیشهٔ Night Code"
+    },
+    "fromPrice": null,
+    "description": "مام رول‌آن ضدتعریق با رایحهٔ ادو پرفیوم و ماندگاری ۴۸ ساعته. پوست را تمیز و تازه نگه می‌دارد.",
+    "notes": {
+      "top": null,
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/bailando-night-code-roll-on-800.webp",
+        "alt": "شیشهٔ Night Code"
+      }
+    ],
+    "variants": [
+      {
+        "id": 48,
+        "label": "مام رول‌آن · ۵۰ میل",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": 13,
+    "slug": "chevignon-best-of",
+    "code": "LV-13",
+    "brand": "شوینیون",
+    "name": "Best of Chevignon",
+    "category": "perfume",
+    "subcategory": "men",
+    "mood": "fresh",
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/chevignon-best-of-800.webp",
+      "alt": "شیشهٔ Best of Chevignon"
+    },
+    "fromPrice": null,
+    "description": "رایحه‌ای مرکباتی و چوبی با حسی خوش‌پوش و روزمره. کلاسیک، تمیز و آرامش‌بخش؛ برای بهار و تابستان.",
+    "notes": {
+      "top": "نارنج، پرتقال ماندارین، برگ موز، فلفل، چوب صندل، سدر",
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/chevignon-best-of-800.webp",
+        "alt": "شیشهٔ Best of Chevignon"
+      }
+    ],
+    "variants": [
+      {
+        "id": 49,
+        "label": "ادو تویلت",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": 14,
+    "slug": "chevignon-togs-unlimited",
+    "code": "LV-14",
+    "brand": "شوینیون",
+    "name": "Togs Unlimited",
+    "category": "perfume",
+    "subcategory": "men",
+    "mood": "warm",
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/chevignon-togs-unlimited-800.webp",
+      "alt": "شیشهٔ Togs Unlimited"
+    },
+    "fromPrice": null,
+    "description": "ترکیبی ادویه‌ای و چوبی با امضایی مردانه و قدرتمند. گرم، عمیق و جسور؛ برای بهار، پاییز و زمستان.",
+    "notes": {
+      "top": "اسطوخودوس، بنفشه، ترنج، دارچین، کهربا، نت‌های چوبی",
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/chevignon-togs-unlimited-800.webp",
+        "alt": "شیشهٔ Togs Unlimited"
+      }
+    ],
+    "variants": [
+      {
+        "id": 50,
+        "label": "ادو تویلت",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": 15,
+    "slug": "chevignon-togs-unlimited-white",
+    "code": "LV-15",
+    "brand": "شوینیون",
+    "name": "Togs Unlimited White",
+    "category": "perfume",
+    "subcategory": "men",
+    "mood": "fresh",
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/chevignon-togs-unlimited-white-800.webp",
+      "alt": "شیشهٔ Togs Unlimited White"
+    },
+    "fromPrice": null,
+    "description": "رایحه‌ای آروماتیک و دریایی با حسی شفاف و روزانه. خنک، تمیز و مدرن؛ برای بهار و تابستان.",
+    "notes": {
+      "top": "ترنج، آویشن، چای سیاه، اسطوخودوس، نت‌های دریایی، عنبر، دانهٔ تونکا، خس‌خس",
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/chevignon-togs-unlimited-white-800.webp",
+        "alt": "شیشهٔ Togs Unlimited White"
+      }
+    ],
+    "variants": [
+      {
+        "id": 51,
+        "label": "ادو تویلت",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": 16,
+    "slug": "chevignon-togs-original-green",
+    "code": "LV-16",
+    "brand": "شوینیون",
+    "name": "Togs Unlimited the Original Green",
+    "category": "perfume",
+    "subcategory": "men",
+    "mood": "fresh",
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/chevignon-togs-original-green-800.webp",
+      "alt": "شیشهٔ Togs Unlimited the Original Green"
+    },
+    "fromPrice": null,
+    "description": "طراوت مرکبات و گیاهان معطر با پایه‌ای گرم و ماندگار. سبز، پرانرژی و متفاوت؛ برای بهار و تابستان.",
+    "notes": {
+      "top": "ترنج، لیمو، نارنگی، مشک، ریحان، رزماری، کاج، نعناع هندی",
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/chevignon-togs-original-green-800.webp",
+        "alt": "شیشهٔ Togs Unlimited the Original Green"
+      }
+    ],
+    "variants": [
+      {
+        "id": 52,
+        "label": "ادو پرفیوم",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": 17,
+    "slug": "chevignon-togs-original-burgundy",
+    "code": "LV-17",
+    "brand": "شوینیون",
+    "name": "Togs Unlimited the Original Burgundy",
+    "category": "perfume",
+    "subcategory": "men",
+    "mood": "warm",
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/chevignon-togs-original-burgundy-800.webp",
+      "alt": "شیشهٔ Togs Unlimited the Original Burgundy"
+    },
+    "fromPrice": null,
+    "description": "رایحه‌ای شرقی و جسور با حسی لوکس و ماندگار. ادویه‌ای، گرم و اغواگر؛ برای پاییز و زمستان.",
+    "notes": {
+      "top": "پرتقال ماندارین، دارچین، سدر، زعفران، آلو خشک، نعناع هندی، چوب صندل، خس‌خس",
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/chevignon-togs-original-burgundy-800.webp",
+        "alt": "شیشهٔ Togs Unlimited the Original Burgundy"
+      }
+    ],
+    "variants": [
+      {
+        "id": 53,
+        "label": "ادو پرفیوم",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": 18,
+    "slug": "chevignon-togs-original-blue",
+    "code": "LV-18",
+    "brand": "شوینیون",
+    "name": "Togs Unlimited the Original Blue",
+    "category": "perfume",
+    "subcategory": "men",
+    "mood": "fresh",
+    "inStock": true,
+    "image": {
+      "url": "/uploads/products/chevignon-togs-original-blue-800.webp",
+      "alt": "شیشهٔ Togs Unlimited the Original Blue"
+    },
+    "fromPrice": null,
+    "description": "ترکیبی تمیز و باطراوت با شخصیتی مدرن و مردانه. آروماتیک، خنک و آزاد؛ برای بهار و تابستان.",
+    "notes": {
+      "top": "چوب صندل، خزه، نعناع هندی، سدر، چای، نت‌های دریایی، انجیر، اسطوخودوس، سرو، لیمو",
+      "mid": null,
+      "base": null
+    },
+    "images": [
+      {
+        "url": "/uploads/products/chevignon-togs-original-blue-800.webp",
+        "alt": "شیشهٔ Togs Unlimited the Original Blue"
+      }
+    ],
+    "variants": [
+      {
+        "id": 54,
+        "label": "ادو پرفیوم",
+        "shadeHex": null,
+        "price": null,
+        "inStock": true
+      }
+    ],
+    "featured": true
+  }
+]

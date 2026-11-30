@@ -1,8 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { routes } from './routes'
-import { mockApi } from './test/api-mock'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
@@ -16,10 +15,6 @@ async function addBestOfToBag() {
 }
 
 describe('the order flow', () => {
-  beforeEach(() => {
-    mockApi()
-  })
-
   it('adds a product, updates the header count and builds the DM message with the code', async () => {
     await addBestOfToBag()
     expect(await screen.findByRole('heading', { level: 1, name: 'سبد شما' })).toBeInTheDocument()

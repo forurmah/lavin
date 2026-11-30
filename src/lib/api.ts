@@ -1,31 +1,15 @@
+import catalogJson from '../data/catalog.json'
 import type { Category, Mood, ProductDetail, ProductListItem } from '../types/product'
 
-/** Any failed API call. `status` is 0 when the network itself failed. */
-export class ApiError extends Error {
-  readonly status: number
-
-  constructor(status: number, message: string) {
-    super(message)
-    this.name = 'ApiError'
-    this.status = status
-  }
-}
-
 /**
- * The one place that talks to the API. Paths are relative (/api/...): in development Vite forwards
- * them to the API on port 4000, in production the same server answers both.
+ * The catalog is built into the site (src/data/catalog.json, made by `npm run export` in server/ from MySQL).
+ * So the live site needs no database or API that could be down: products always load.
+ *
+ * The functions keep the API's names and shapes, and stay async, so pages don't care where data comes from.
+ * Switching back to the live API later (admin panel, v2) means changing only this file.
  */
-async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
-  let res: Response
-  try {
-    res = await fetch(path, { signal, headers: { Accept: 'application/json' } })
-  } catch (err) {
-    if (signal?.aborted) throw err
-    throw new ApiError(0, 'Network request failed')
-  }
-  if (!res.ok) throw new ApiError(res.status, `GET ${path} failed with ${res.status}`)
-  return (await res.json()) as T
-}
+type CatalogEntry = ProductDetail & { featured: boolean }
+const catalog = catalogJson as CatalogEntry[]
 
 export type ProductQuery = {
   category?: Category
@@ -35,24 +19,35 @@ export type ProductQuery = {
   limit?: number
 }
 
-export function getProducts(query: ProductQuery = {}, signal?: AbortSignal): Promise<ProductListItem[]> {
-  const params = new URLSearchParams()
-  if (query.category) params.set('category', query.category)
-  if (query.sub) params.set('sub', query.sub)
-  if (query.mood) params.set('mood', query.mood)
-  if (query.featured !== undefined) params.set('featured', query.featured ? '1' : '0')
-  if (query.limit !== undefined) params.set('limit', String(query.limit))
-  const search = params.toString()
-  return getJson<ProductListItem[]>(`/api/products${search ? `?${search}` : ''}`, signal)
+function toListItem(p: CatalogEntry): ProductListItem {
+  const { id, slug, code, brand, name, category, subcategory, mood, inStock, image, fromPrice } = p
+  return { id, slug, code, brand, name, category, subcategory, mood, inStock, image, fromPrice }
+}
+
+/** Same filters as GET /api/products: every given filter must match; order is the shop's sort order. */
+export function listProducts(query: ProductQuery = {}): ProductListItem[] {
+  return catalog
+    .filter((p) => query.category === undefined || p.category === query.category)
+    .filter((p) => query.sub === undefined || p.subcategory === query.sub)
+    .filter((p) => query.mood === undefined || p.mood === query.mood)
+    .filter((p) => query.featured === undefined || p.featured === query.featured)
+    .slice(0, query.limit ?? 60)
+    .map(toListItem)
+}
+
+export function findProduct(slug: string): ProductDetail | null {
+  const entry = catalog.find((p) => p.slug === slug)
+  if (!entry) return null
+  const { featured: _featured, ...product } = entry
+  return product
+}
+
+// Async versions for pages that use useAsync. The signal is accepted so the call sites stay as they were.
+export async function getProducts(query: ProductQuery = {}, _signal?: AbortSignal): Promise<ProductListItem[]> {
+  return listProducts(query)
 }
 
 /** One product, or null when the slug doesn't exist (so the page can show its 404). */
-export async function getProduct(slug: string, signal?: AbortSignal): Promise<ProductDetail | null> {
-  try {
-    return await getJson<ProductDetail>(`/api/products/${encodeURIComponent(slug)}`, signal)
-  } catch (err) {
-    // the API answers 400 for a malformed slug and 404 for an unknown one: both mean "no such product"
-    if (err instanceof ApiError && (err.status === 404 || err.status === 400)) return null
-    throw err
-  }
+export async function getProduct(slug: string, _signal?: AbortSignal): Promise<ProductDetail | null> {
+  return findProduct(slug)
 }

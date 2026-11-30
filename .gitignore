@@ -32,3 +32,6 @@ dist-ssr
 server/uploads/*
 !server/uploads/.gitkeep
 !server/uploads/demo/
+
+# Product photos copied into the site by `npm run export` (same rule as server/uploads)
+public/uploads/

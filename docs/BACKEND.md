@@ -88,20 +88,24 @@ type ProductListItem = {
 
 ## Local development
 
-Frontend and backend run at the same time on different ports:
+**Update (static catalog):** the site no longer calls the API while running. The catalog is exported from
+MySQL into the site, so the live site is plain files and keeps working with no server. Why: a database and
+API on a laptop stop whenever the laptop sleeps, and customers' phones can't reach a laptop anyway.
 
-- API: `http://localhost:4000`
-- Site: `http://localhost:5173`
-
-`vite.config.ts` proxies `/api` and `/uploads` to port 4000, so frontend code just calls
-`fetch('/api/products')` with no host name, in development and in production alike.
-
-Two terminals:
+Working on the site needs only Vite:
 
 ```
-cd server && npm run dev     # tsx watch src/index.ts
-npm run dev                  # in the project root
+npm run dev                  # in the project root → http://localhost:5173
 ```
+
+After changing products in HeidiSQL, refresh the built-in copy (MySQL must be running for this step only):
+
+```
+cd server && npm run export  # writes src/data/catalog.json and public/uploads/
+```
+
+The API (`cd server && npm run dev`, port 4000) and its tests stay: `export` uses the same SQL functions,
+and the v2 admin panel will need it. Publishing steps are in `docs/DEPLOY.md`.
 
 ## Setting up MySQL in HeidiSQL (one time)
 

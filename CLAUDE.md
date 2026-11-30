@@ -114,7 +114,11 @@ Full contract in `docs/BACKEND.md`. The short version:
 - Status codes: 400 bad input, 404 unknown slug, 500 otherwise. Never send SQL text or stack traces to the browser.
 - No N+1 queries: a list endpoint must not run one query per product.
 - Credentials come from `server/.env` only. Never hardcode them, never log them, never commit `.env`.
-- Frontend calls relative paths (`fetch('/api/products')`); Vite proxies `/api` and `/uploads` to port 4000.
+- **The live site does not call the API.** MySQL is the source of truth; `cd server && npm run export` writes
+  the catalog to `src/data/catalog.json` (same shapes as the API, plus `featured`) and copies the photos to
+  `public/uploads/` (git-ignored). `src/lib/api.ts` reads that file, so the built `dist/` is plain static files
+  that work without any server. After changing products: export → build → upload `dist/`. See `docs/DEPLOY.md`.
+  The Express API stays for development and for the v2 admin panel; switching back means changing only `api.ts`.
 
 The real catalog is `db/products.sql` (the owner's 18 products from `docs/CONTENT.md`); `db/seed.sql` is test data.
 Product photos: the owner's posters, cropped to 4:5 WebP by `server/scripts/import-photos.mjs` into

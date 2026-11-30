@@ -10,7 +10,8 @@
     "start:lan": "node dist/index.js --lan",
     "test": "node ../scripts/vitest.mjs run",
     "images": "node scripts/make-demo-images.mjs",
-    "photos": "node scripts/import-photos.mjs"
+    "photos": "node scripts/import-photos.mjs",
+    "export": "tsx src/export-catalog.ts"
   },
   "dependencies": {
     "express": "^5.3.0",
