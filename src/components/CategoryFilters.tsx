@@ -64,9 +64,10 @@ export function FilterBar({ category, sub, mood, count }: FilterBarProps) {
 
   return (
     <div className="border-y border-line py-2">
-      <nav aria-label="فیلتر محصولات" className="flex flex-wrap items-center gap-x-6 gap-y-1">
+      {/* Phones: one group per row, split by a hairline. Wider screens: both groups on one line. */}
+      <nav aria-label="فیلتر محصولات" className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
         {showSubs && <FilterGroup label={CATEGORY_INFO[category].filterLabel} options={subs} />}
-        {showSubs && showMoods && <span aria-hidden="true" className="hidden h-5 w-px bg-line-strong sm:block" />}
+        {showSubs && showMoods && <span aria-hidden="true" className="my-1 h-px bg-line sm:my-0 sm:h-5 sm:w-px sm:bg-line-strong" />}
         {showMoods && <FilterGroup label="فیلتر بر اساس حال‌وهوا" options={moods} />}
       </nav>
       {/* the active filter's count already shows the result count; screen readers still hear the update */}
@@ -79,7 +80,7 @@ export function FilterBar({ category, sub, mood, count }: FilterBarProps) {
 
 function FilterGroup({ label, options }: { label: string; options: Option[] }) {
   return (
-    <ul aria-label={label} className="flex flex-wrap items-center gap-x-6">
+    <ul aria-label={label} className="flex flex-wrap items-center gap-x-5 sm:gap-x-6">
       {options.map((o) => (
         <li key={o.key}>
           <Link
@@ -88,19 +89,19 @@ function FilterGroup({ label, options }: { label: string; options: Option[] }) {
             aria-current={o.active ? 'true' : undefined}
             // spoken as «مردانه، ۱۰ محصول» instead of the run-together «مردانه۱۰»
             aria-label={`${o.label}، ${toFaDigits(o.count)} محصول`}
-            className={`group inline-flex min-h-11 min-w-11 items-baseline gap-1 pt-2.5 text-[15px] transition-colors duration-500 ease-out ${
+            className={`group inline-flex min-h-11 min-w-11 items-center gap-1.5 text-[15px] transition-colors duration-500 ease-out ${
               o.active ? 'text-espresso' : 'text-text-3 hover:text-espresso'
             }`}
           >
+            {/* the underline sits right under the word, not at the bottom of the tap area */}
             <span
-              className={`border-b pb-1 transition-colors duration-500 ease-out ${
-                o.active ? 'border-brass font-medium' : 'border-transparent font-light group-hover:border-line-strong'
+              className={`underline decoration-1 underline-offset-[9px] transition-colors duration-500 ease-out ${
+                o.active ? 'font-medium decoration-brass' : 'font-light decoration-transparent group-hover:decoration-line-strong'
               }`}
             >
               {o.label}
             </span>
-            {/* raised like a footnote number, so it clearly belongs to its own word */}
-            <span className="-translate-y-1.5 text-xs text-text-3 tabular-nums">{toFaDigits(o.count)}</span>
+            <span className="text-xs text-text-3 tabular-nums">{toFaDigits(o.count)}</span>
           </Link>
         </li>
       ))}

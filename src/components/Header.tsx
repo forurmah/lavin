@@ -57,7 +57,7 @@ export function Header({ bagCount }: HeaderProps) {
 
         <Link to="/" aria-label={`${shop.name} — صفحهٔ اصلی`} className="flex flex-col items-center gap-2">
           <Lotus size={32} className="mb-1 text-brass md:size-9!" />
-          <span className="text-[clamp(30px,3.4vw,42px)] leading-none font-extralight tracking-[0.04em]">
+          <span className="text-[clamp(28px,3.4vw,42px)] leading-none font-extralight tracking-[0.04em]">
             {shop.nameShort}
           </span>
           <span className="flex items-center gap-3" aria-hidden="true">
@@ -69,7 +69,7 @@ export function Header({ bagCount }: HeaderProps) {
           </span>
         </Link>
 
-        <div className="flex items-center gap-1 justify-self-end sm:gap-2">
+        <div className="flex items-center gap-0 justify-self-end sm:gap-2">
           <a href={shop.instagram.dmUrl} aria-label="پیام در دایرکت اینستاگرام" className={iconLink}>
             <ChatIcon size={24} />
           </a>
@@ -87,16 +87,15 @@ export function Header({ bagCount }: HeaderProps) {
       </div>
 
       <nav aria-label="منوی اصلی" className="border-y border-line">
-        <ul
-          className={`${wide} flex snap-x gap-x-[clamp(20px,3vw,44px)] justify-start overflow-x-auto [scrollbar-width:none] md:justify-center [&::-webkit-scrollbar]:hidden`}
-        >
+        {/* Phones: two even rows of three, so nothing runs off the screen. Wider screens: one centred row. */}
+        <ul className={`${wide} grid grid-cols-3 py-1 sm:flex sm:justify-center sm:gap-x-[clamp(20px,3vw,44px)] sm:py-0`}>
           {nav.map((item) => (
-            <li key={item.to} className="shrink-0 snap-start">
+            <li key={item.to} className="flex justify-center">
               <NavLink
                 to={item.to}
                 title={item.title}
                 className={({ isActive }) =>
-                  `-mb-px inline-flex min-h-[52px] min-w-11 items-center justify-center border-b text-[15px] tracking-[0.03em] md:text-base whitespace-nowrap transition-colors duration-300 hover:text-cognac ${
+                  `inline-flex min-h-11 min-w-11 items-center justify-center border-b text-sm tracking-[0.02em] whitespace-nowrap transition-colors duration-300 hover:text-cognac sm:-mb-px sm:min-h-[52px] sm:text-[15px] md:text-base ${
                     isActive ? 'border-cognac font-medium text-cognac' : 'border-transparent font-light'
                   }`
                 }
