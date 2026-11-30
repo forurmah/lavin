@@ -110,6 +110,9 @@ export const MOOD_INFO: Record<Mood, MoodInfo> = {
     line: 'وقتی نور کهربایی می‌شود. ادویه و رزین، درخشان و به‌یادماندنی.',
     notes: 'زعفران، دارچین، کهربا، آلو خشک',
     bg: '#8A4B2A', fg: '#F7F2EA', fg2: '#EFE4D3', ghost: '#955533', glow: '#9C5A37', liquid: '#5E2A15',
+    // Note: shows Maison Gatoré's Blush Amber (not sold by Lavin, other brand's name visible); owner's choice, 30 Nov 2026.
+    // The square was widened by stretching the backdrop's edge pixels, so the ingredients fit in the circle.
+    photo: '/media/mood-warm-800.webp',
   },
   woody: {
     title: 'عمیق و چوبی',
