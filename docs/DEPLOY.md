@@ -31,3 +31,7 @@ MySQL can be stopped again afterwards. The live site never talks to it.
 Test the live link **on mobile data, without a VPN** before giving it to customers. Hosts outside Iran
 (Netlify, Vercel, GitHub Pages) can be slow or blocked there. An Iranian host with static-site hosting
 (e.g. Liara or ArvanCloud) avoids that; sign-up and payment have to be done by you.
+
+## Something wrong on the live site?
+
+See `docs/TROUBLESHOOTING.md` (missing photos, empty catalog, 404 on refresh, wrong Vercel settings).
