@@ -83,3 +83,12 @@ export function CloseIcon(props: IconProps) {
     </Base>
   )
 }
+
+/** Two thin lines, the second shorter and aligned to the RTL start: a quieter "menu" than three equal bars. */
+export function MenuIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 9h16M10 15h10" />
+    </Base>
+  )
+}
