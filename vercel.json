@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/((?!uploads/|fonts/|media/|brand/|assets/).*)", "destination": "/index.html" }]
+}
