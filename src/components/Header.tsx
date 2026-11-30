@@ -48,15 +48,15 @@ export function Header({ bagCount }: HeaderProps) {
       <div className={`${wide} grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 pt-6 pb-5 md:pt-7`}>
         <Link
           to="/contact"
-          className="inline-flex min-h-11 items-center gap-2.5 justify-self-start text-[13px] transition-colors duration-300 hover:text-cognac"
+          className="inline-flex min-h-11 items-center gap-2.5 justify-self-start text-[15px] transition-colors duration-300 hover:text-cognac"
           aria-label="فروشگاه در رشت"
         >
-          <PinIcon size={18} />
+          <PinIcon size={24} />
           <span className="hidden md:inline">فروشگاه در رشت</span>
         </Link>
 
         <Link to="/" aria-label={`${shop.name} — صفحهٔ اصلی`} className="flex flex-col items-center gap-2">
-          <Lotus size={26} className="mb-1 text-brass" />
+          <Lotus size={32} className="mb-1 text-brass md:size-9!" />
           <span className="text-[clamp(30px,3.4vw,42px)] leading-none font-extralight tracking-[0.04em]">
             {shop.nameShort}
           </span>
@@ -71,15 +71,15 @@ export function Header({ bagCount }: HeaderProps) {
 
         <div className="flex items-center gap-1 justify-self-end sm:gap-2">
           <a href={shop.instagram.dmUrl} aria-label="پیام در دایرکت اینستاگرام" className={iconLink}>
-            <ChatIcon />
+            <ChatIcon size={24} />
           </a>
           <Link
             to="/bag"
             aria-label={`سبد خرید، ${count} کالا`}
-            className="inline-flex min-h-11 items-center gap-2 px-1 text-[13px] transition-colors duration-300 hover:text-cognac"
+            className="inline-flex min-h-11 items-center gap-2 px-1 text-[15px] transition-colors duration-300 hover:text-cognac"
           >
-            <BagIcon />
-            <span className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full border border-brass px-1.5 text-[11px] font-medium">
+            <BagIcon size={24} />
+            <span className="inline-flex h-[26px] min-w-[26px] items-center justify-center rounded-full border border-brass px-1.5 text-[13px] font-medium">
               {count}
             </span>
           </Link>
@@ -96,7 +96,7 @@ export function Header({ bagCount }: HeaderProps) {
                 to={item.to}
                 title={item.title}
                 className={({ isActive }) =>
-                  `-mb-px inline-flex min-h-[52px] items-center border-b text-sm tracking-[0.03em] whitespace-nowrap transition-colors duration-300 hover:text-cognac ${
+                  `-mb-px inline-flex min-h-[52px] items-center border-b text-[15px] tracking-[0.03em] md:text-base whitespace-nowrap transition-colors duration-300 hover:text-cognac ${
                     isActive ? 'border-cognac font-medium text-cognac' : 'border-transparent font-light'
                   }`
                 }
