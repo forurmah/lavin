@@ -123,8 +123,8 @@ Full contract in `docs/BACKEND.md`. The short version:
 The real catalog is `db/products.sql` (the owner's 18 products from `docs/CONTENT.md`); `db/seed.sql` is test data.
 Product photos: the owner's posters, cropped to 4:5 WebP by `server/scripts/import-photos.mjs` into
 `server/uploads/products/` (`name-400.webp` + `name-800.webp`; the DB stores the 800 one, the site builds srcset).
-They are git-ignored. Eros (LV-05) keeps a generated illustration (`server/scripts/make-demo-images.mjs`)
-because its poster shows another brand's logo on the bottle. Never use other brands' boxes or logos.
+They are git-ignored. Eros (LV-05) uses a separate render with the Versace medallion on the bottle blurred out
+(made by hand with ffmpeg, not by import-photos.mjs). Never use other brands' boxes or logos.
 
 ## Order flow (core feature)
 - **Prices are not shown on the site** (owner's decision in `docs/CONTENT.md`): cards and the product page say

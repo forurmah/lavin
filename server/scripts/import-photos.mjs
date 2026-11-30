@@ -6,8 +6,8 @@
 // Each crop was chosen by looking at the poster: it keeps the bottle and leaves out the poster text,
 // the decorative bars, and the «FRAGRANCE» inset that shows another brand's box (docs/CONTENT.md says
 // other brands' boxes and logos must not appear on the site).
-// Eros (LV-05) is deliberately missing: the Versace Medusa logo is printed on the bottle itself,
-// so it keeps its illustration until the owner sends a different photo.
+// Eros (LV-05) is deliberately missing: its poster has the Versace Medusa logo on the bottle.
+// Its photo is a separate render with that medallion blurred out (see db/products.sql), made by hand.
 //
 // The output (server/uploads/products/) is git-ignored like all product photos.
 

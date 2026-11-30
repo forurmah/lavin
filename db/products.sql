@@ -92,7 +92,8 @@ VALUES
 
 -- Photos: the owner's posters, cropped to 4:5 around the bottle by server/scripts/import-photos.mjs
 -- (run it once with the photos folder; the files are git-ignored like all product photos).
--- Eros keeps its illustrations: the poster shows a Versace logo on the bottle (docs/CONTENT.md).
+-- Eros: a separate render (not a poster), with the Versace medallion on the bottle blurred out, because
+-- other brands' logos must not appear on the site (docs/CONTENT.md); the owner/developer chose this on 30 Nov 2026.
 -- The site builds srcset from the "-800.webp" name: a "-400.webp" file sits next to each one.
 INSERT INTO product_images (product_id, filename, alt, sort_order)
 VALUES
@@ -100,9 +101,7 @@ VALUES
   (2, 'products/bailando-zhivago-800.webp', 'شیشهٔ Zhivago pour homme', 1),
   (3, 'products/bailando-bentony-intense-800.webp', 'شیشهٔ Bentony Intense', 1),
   (4, 'products/bailando-crystalino-800.webp', 'شیشهٔ Crystalino', 1),
-  (5, 'demo/bailando-eros-1.svg', 'تصویر نمایشی شیشهٔ Eros', 1),
-  (5, 'demo/bailando-eros-2.svg', 'جزئیات درپوش و برچسب', 2),
-  (5, 'demo/bailando-eros-3.svg', 'نمای نزدیک شیشه', 3),
+  (5, 'products/bailando-eros-800.webp', 'شیشهٔ Eros', 1),
   (6, 'products/bailando-montana-legendo-800.webp', 'شیشهٔ Montana Legendo', 1),
   (7, 'products/bailando-ch-man-800.webp', 'شیشهٔ CH Man', 1),
   (8, 'products/bailando-in-black-800.webp', 'شیشهٔ In Black pour homme', 1),
