@@ -1,71 +1,109 @@
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
+import { listProducts } from '../lib/api'
 import { CATEGORY_INFO, MOOD_INFO } from '../lib/catalog'
-import { CATEGORIES, type Category, type Mood } from '../types/product'
-import { Chip } from './Chip'
-import { CloseIcon } from './icons'
+import { toFaDigits } from '../lib/format'
+import { MOODS, type Category, type Mood } from '../types/product'
 
-type DepartmentTabsProps = {
-  active: Category
+type FilterBarProps = {
+  category: Category
+  sub: string | undefined
+  mood: Mood | undefined
+  /** Products shown right now, or undefined while loading. */
+  count: number | undefined
 }
 
-/** Perfume / makeup / accessory. Each is its own page, so these are links, not buttons. */
-export function DepartmentTabs({ active }: DepartmentTabsProps) {
+type Option = { key: string; label: string; count: number; active: boolean; to: string }
+
+/**
+ * The category index: quiet text filters between two hairlines, each with its count.
+ * Counts are faceted (each group counts within the other group's choice), options with no products
+ * are left out, and a group with a single real choice isn't shown. Filters are links: the state lives
+ * in the URL, so a filtered page can be shared.
+ */
+export function FilterBar({ category, sub, mood, count }: FilterBarProps) {
+  const [params] = useSearchParams()
+
+  function href(key: 'sub' | 'mood', value: string | undefined) {
+    const next = new URLSearchParams(params)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    const search = next.toString()
+    return search ? `?${search}` : '?'
+  }
+
+  const inMood = listProducts({ category, mood })
+  const subs: Option[] = [
+    { key: 'all', label: 'همه', count: inMood.length, active: sub === undefined, to: href('sub', undefined) },
+    ...CATEGORY_INFO[category].filters.map((f) => ({
+      key: f.id,
+      label: f.label,
+      count: inMood.filter((p) => p.subcategory === f.id).length,
+      active: sub === f.id,
+      // choosing the active one again clears it
+      to: href('sub', sub === f.id ? undefined : f.id),
+    })),
+  ].filter((o) => o.count > 0 || o.active)
+  const showSubs = subs.filter((o) => o.key !== 'all').length > 1 || sub !== undefined
+
+  const inSub = listProducts({ category, sub })
+  const moods: Option[] =
+    category === 'perfume'
+      ? MOODS.map((m) => ({
+          key: m,
+          label: MOOD_INFO[m].title,
+          count: inSub.filter((p) => p.mood === m).length,
+          active: mood === m,
+          to: href('mood', mood === m ? undefined : m),
+        })).filter((o) => o.count > 0 || o.active)
+      : []
+  const showMoods = moods.length > 1 || mood !== undefined
+
+  if (!showSubs && !showMoods) {
+    return count ? <p className="border-y border-line py-4 text-[13px] text-text-3">{toFaDigits(count)} محصول</p> : null
+  }
+
   return (
-    <nav aria-label="بخش‌ها" className="self-start">
-      <ul className="flex flex-wrap gap-1 border border-line bg-surface p-1.5">
-        {CATEGORIES.map((id) => {
-          const on = id === active
-          return (
-            <li key={id}>
-              <Link
-                to={`/shop/${id}`}
-                aria-current={on ? 'page' : undefined}
-                className={`inline-flex min-h-[52px] items-center px-5 text-base transition-colors duration-300 sm:px-[26px] sm:text-lg ${
-                  on ? 'bg-espresso font-medium text-champagne' : 'font-light text-text-2 hover:text-espresso'
-                }`}
-              >
-                {CATEGORY_INFO[id].title}
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
-    </nav>
+    <div className="border-y border-line py-2">
+      <nav aria-label="فیلتر محصولات" className="flex flex-wrap items-center gap-x-6 gap-y-1">
+        {showSubs && <FilterGroup label={CATEGORY_INFO[category].filterLabel} options={subs} />}
+        {showSubs && showMoods && <span aria-hidden="true" className="hidden h-5 w-px bg-line-strong sm:block" />}
+        {showMoods && <FilterGroup label="فیلتر بر اساس حال‌وهوا" options={moods} />}
+      </nav>
+      {/* the active filter's count already shows the result count; screen readers still hear the update */}
+      <p aria-live="polite" className="sr-only">
+        {count === undefined ? '' : `${toFaDigits(count)} محصول`}
+      </p>
+    </div>
   )
 }
 
-type SubcategoryChipsProps = {
-  category: Category
-  active: string | undefined
-  mood: Mood | undefined
-  onSub: (sub: string | undefined) => void
-  onClearMood: () => void
-}
-
-/** "All / women / men / unisex", plus a removable mood chip when the visitor came from a mood on Home. */
-export function SubcategoryChips({ category, active, mood, onSub, onClearMood }: SubcategoryChipsProps) {
-  const info = CATEGORY_INFO[category]
+function FilterGroup({ label, options }: { label: string; options: Option[] }) {
   return (
-    <div role="group" aria-label={info.filterLabel} className="flex flex-wrap gap-2.5">
-      <Chip pressed={active === undefined} onClick={() => onSub(undefined)}>
-        همه
-      </Chip>
-      {info.filters.map((f) => (
-        <Chip key={f.id} pressed={active === f.id} onClick={() => onSub(active === f.id ? undefined : f.id)}>
-          {f.label}
-        </Chip>
+    <ul aria-label={label} className="flex flex-wrap items-center gap-x-6">
+      {options.map((o) => (
+        <li key={o.key}>
+          <Link
+            to={o.to}
+            preventScrollReset
+            aria-current={o.active ? 'true' : undefined}
+            // spoken as «مردانه، ۱۰ محصول» instead of the run-together «مردانه۱۰»
+            aria-label={`${o.label}، ${toFaDigits(o.count)} محصول`}
+            className={`group inline-flex min-h-11 items-baseline gap-1 pt-2.5 text-[15px] transition-colors duration-500 ease-out ${
+              o.active ? 'text-espresso' : 'text-text-3 hover:text-espresso'
+            }`}
+          >
+            <span
+              className={`border-b pb-1 transition-colors duration-500 ease-out ${
+                o.active ? 'border-brass font-medium' : 'border-transparent font-light group-hover:border-line-strong'
+              }`}
+            >
+              {o.label}
+            </span>
+            {/* raised like a footnote number, so it clearly belongs to its own word */}
+            <span className="-translate-y-1.5 text-[10px] text-text-3 tabular-nums">{toFaDigits(o.count)}</span>
+          </Link>
+        </li>
       ))}
-      {mood && (
-        <button
-          type="button"
-          onClick={onClearMood}
-          aria-label={`برداشتن فیلتر حال‌وهوای ${MOOD_INFO[mood].title}`}
-          className="inline-flex min-h-11 items-center gap-2 border border-cognac px-4 text-sm text-cognac transition-colors duration-300 hover:bg-cognac hover:text-champagne"
-        >
-          حال‌وهوا: {MOOD_INFO[mood].title}
-          <CloseIcon size={16} />
-        </button>
-      )}
-    </div>
+    </ul>
   )
 }

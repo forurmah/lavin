@@ -1,13 +1,12 @@
 import { useParams, useSearchParams } from 'react-router'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { Button } from '../components/Button'
-import { DepartmentTabs, SubcategoryChips } from '../components/CategoryFilters'
+import { FilterBar } from '../components/CategoryFilters'
 import { Container } from '../components/Container'
 import { EmptyState } from '../components/EmptyState'
 import { ProductGrid } from '../components/ProductGrid'
 import { getProducts } from '../lib/api'
 import { CATEGORY_INFO, isSubcategoryOf } from '../lib/catalog'
-import { toFaDigits } from '../lib/format'
 import { shop } from '../lib/shop'
 import { useAsync } from '../lib/useAsync'
 import { isCategory, isMood } from '../types/product'
@@ -34,37 +33,17 @@ export default function Category() {
   const info = CATEGORY_INFO[category]
   const filtered = sub !== undefined || mood !== undefined
 
-  function setFilter(key: 'sub' | 'mood', value: string | undefined) {
-    const next = new URLSearchParams(params)
-    if (value) next.set(key, value)
-    else next.delete(key)
-    setParams(next, { preventScrollReset: true })
-  }
-
   return (
     <Container className="flex flex-col gap-10 pt-10 pb-24 md:gap-12 md:pt-14 md:pb-[140px]">
       <title>{`${info.title} — ${shop.name}`}</title>
       <Breadcrumb items={[{ label: 'خانه', to: '/' }, { label: info.title }]} />
 
-      <div className="grid items-end gap-x-16 gap-y-6 md:grid-cols-2">
-        <h1 className="text-[clamp(48px,5.6vw,80px)] leading-[1.2] font-extralight">{info.title}</h1>
-        <p className="max-w-[460px] text-base leading-[2] text-text-2">{info.intro}</p>
-      </div>
+      <header className="flex max-w-[640px] flex-col gap-5 pt-4 md:pt-8">
+        <h1 className="text-[clamp(48px,6vw,88px)] leading-[1.15] font-extralight">{info.title}</h1>
+        <p className="max-w-[520px] text-base leading-[2] text-text-2">{info.intro}</p>
+      </header>
 
-      <DepartmentTabs active={category} />
-
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <SubcategoryChips
-          category={category}
-          active={sub}
-          mood={mood}
-          onSub={(value) => setFilter('sub', value)}
-          onClearMood={() => setFilter('mood', undefined)}
-        />
-        <p aria-live="polite" className="text-sm text-text-3">
-          {state.data ? `${toFaDigits(state.data.length)} محصول` : ''}
-        </p>
-      </div>
+      <FilterBar category={category} sub={sub} mood={mood} count={state.data?.length} />
 
       <ProductGrid
         state={state}
