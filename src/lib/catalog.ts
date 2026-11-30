@@ -75,6 +75,8 @@ type MoodInfo = {
   ghost: string
   glow: string
   liquid: string
+  /** Optional round photo (an -800.webp with a -400.webp beside it) shown instead of the drawn bottle. */
+  photo?: string
 }
 
 export const MOOD_INFO: Record<Mood, MoodInfo> = {
@@ -83,6 +85,8 @@ export const MOOD_INFO: Record<Mood, MoodInfo> = {
     line: 'صبحی که پنجره باز است و هوا هنوز خنک. سبک، روشن و بی‌دغدغه.',
     notes: 'ترنج، لیمو، نت‌های دریایی، اسطوخودوس',
     bg: '#FAF6EF', fg: '#1C1410', fg2: '#54463B', ghost: '#EFE6D8', glow: '#F1E8DA', liquid: '#C9A46A',
+    // Note: shows Giorgio Armani's My Way (not sold by Lavin, other brand's name visible); owner's choice, 30 Nov 2026
+    photo: '/media/mood-fresh-800.webp',
   },
   floral: {
     title: 'گلی و لطیف',

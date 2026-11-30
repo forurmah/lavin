@@ -6,6 +6,7 @@ import { shop } from '../../lib/shop'
 import { useAsync } from '../../lib/useAsync'
 import { MOODS, type Mood } from '../../types/product'
 import { BottleArt } from '../BottleArt'
+import { Img } from '../Img'
 import { Reveal } from '../Reveal'
 
 /** Five chapters, morning to night. Each links to the perfumes in that mood, or to the DM if there are none yet. */
@@ -72,8 +73,18 @@ function MoodSection({ mood, index, count }: MoodSectionProps) {
           <span className="absolute text-[clamp(180px,22vw,320px)] leading-none font-extralight" style={{ color: m.ghost }}>
             {num}
           </span>
-          <span className="absolute aspect-square w-[min(360px,70%)] rounded-full md:w-[min(360px,80%)]" style={{ backgroundColor: m.glow }} />
-          <BottleArt liquid={m.liquid} label={num} width={170} className="float-slow relative w-[110px] md:w-[170px]" />
+          {m.photo ? (
+            // a round photo where the drawn bottle was, framed by a hairline brass ring
+            <div className="relative aspect-square w-[min(340px,78%)] md:w-[min(420px,84%)]">
+              <span className="absolute -inset-3 rounded-full border border-brass/60 md:-inset-4" />
+              <Img src={m.photo} alt="" ratio="1/1" sizes="(min-width: 768px) 420px, 78vw" className="rounded-full" />
+            </div>
+          ) : (
+            <>
+              <span className="absolute aspect-square w-[min(360px,70%)] rounded-full md:w-[min(360px,80%)]" style={{ backgroundColor: m.glow }} />
+              <BottleArt liquid={m.liquid} label={num} width={170} className="float-slow relative w-[110px] md:w-[170px]" />
+            </>
+          )}
         </div>
       </div>
     </section>
