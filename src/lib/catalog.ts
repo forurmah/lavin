@@ -101,6 +101,9 @@ export const MOOD_INFO: Record<Mood, MoodInfo> = {
     line: 'گرمایی نرم مثل یک شال کشمیر؛ نزدیک به پوست و دوست‌داشتنی.',
     notes: 'وانیل، تونکا، پرالین، مشک',
     bg: '#E3D1B3', fg: '#1C1410', fg2: '#1C1410', ghost: '#D8C29F', glow: '#DCC8A8', liquid: '#9E6A3C',
+    // Note: shows Kayali's Vanilla 28 (not sold by Lavin, other brand's name visible); owner's choice, 30 Nov 2026.
+    // The square was widened with a mirrored, blurred backdrop so the ingredients below the bottle fit in the circle.
+    photo: '/media/mood-sweet-800.webp',
   },
   warm: {
     title: 'گرم و ادویه‌ای',
