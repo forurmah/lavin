@@ -56,6 +56,7 @@ describe('the order flow', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'کپی پیام و ارسال در دایرکت' }))
 
     expect(await screen.findByText(/کپی خودکار انجام نشد/)).toBeInTheDocument()
+    expect((screen.getByLabelText('متن پیام برای کپی') as HTMLTextAreaElement).value).toContain('کد LV-13')
     expect(screen.getByRole('link', { name: 'باز کردن دایرکت لاوین ←' })).toHaveAttribute('href', 'https://ig.me/m/lavin_gallery__')
     expect(open).not.toHaveBeenCalled()
   })

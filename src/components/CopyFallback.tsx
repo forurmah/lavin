@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useId, useState } from 'react'
+import { copyText } from '../lib/clipboard'
 import { shop } from '../lib/shop'
 import { Button } from './Button'
 
@@ -7,37 +8,45 @@ type CopyFallbackProps = {
 }
 
 /**
- * Shown when automatic copying failed: the text, already selected so "Copy" is one tap away,
- * and a link to open the DM afterwards.
+ * Shown when automatic copying failed.
+ * - «کپی دوباره» is a fresh tap, so the browser often allows the copy this time.
+ * - The text sits in a read-only <textarea>: on iPhone a long-press there offers
+ *   "Select All → Copy" for the whole message (a long-press on plain text selects one word).
+ * The DM link stays a separate tap, so the customer only leaves once the text is copied.
  */
 export function CopyFallback({ text }: CopyFallbackProps) {
-  const boxRef = useRef<HTMLPreElement>(null)
+  const [copied, setCopied] = useState(false)
+  const id = useId()
 
-  useEffect(() => {
-    const box = boxRef.current
-    const selection = window.getSelection()
-    if (!box || !selection) return
-    const range = document.createRange()
-    range.selectNodeContents(box)
-    selection.removeAllRanges()
-    selection.addRange(range)
-  }, [text])
+  function retry() {
+    void copyText(text).then(setCopied)
+  }
 
   return (
     <div className="flex flex-col gap-3 border border-line bg-surface p-4">
-      <p className="text-sm leading-[1.9] text-cognac">
-        کپی خودکار انجام نشد. این متن را نگه دارید و کپی کنید، بعد دایرکت را باز کنید و بچسبانید.
+      <p className="text-sm leading-[1.9] text-cognac" role="status">
+        {copied
+          ? 'متن کپی شد. حالا دایرکت را باز کنید و بچسبانید.'
+          : 'کپی خودکار انجام نشد. دوباره کپی کنید، یا روی متن نگه دارید و «انتخاب همه» و «کپی» را بزنید.'}
       </p>
-      <pre
-        ref={boxRef}
+      <label className="sr-only" htmlFor={id}>متن پیام برای کپی</label>
+      <textarea
+        id={id}
+        readOnly
         dir="rtl"
-        className="font-sans text-[13px] leading-[1.9] whitespace-pre-wrap text-text-2 select-all"
-      >
-        {text}
-      </pre>
-      <Button variant="link" href={shop.instagram.dmUrl} className="self-start">
-        باز کردن دایرکت لاوین ←
-      </Button>
+        value={text}
+        rows={Math.min(text.split('\n').length + 1, 12)}
+        onFocus={(e) => e.currentTarget.select()}
+        className="w-full resize-none border border-line-strong bg-champagne p-3 font-sans text-base leading-[1.9] text-text-2"
+      />
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <Button variant="ghost" onClick={retry}>
+          {copied ? 'کپی شد' : 'کپی دوباره'}
+        </Button>
+        <Button variant="link" href={shop.instagram.dmUrl}>
+          باز کردن دایرکت لاوین ←
+        </Button>
+      </div>
     </div>
   )
 }
